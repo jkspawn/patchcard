@@ -1,0 +1,22 @@
+{% if calls %}
+<table>
+  <thead><tr><th>시각 (KST)</th><th>도구</th><th>입력</th><th>결과</th><th>시도</th><th>ms</th></tr></thead>
+  <tbody>
+  {% for c in calls %}
+  <tr>
+    <td class="muted">{{ c.created_at | kst }}</td>
+    <td><code>{{ c.tool }}</code></td>
+    <td class="muted"><code>{{ c.input | tojson }}</code></td>
+    <td>
+      {% if c.ok %}<span class="ok">성공</span>
+      {% else %}<span class="fail">실패 · {{ c.error_kind }}</span><br><span class="muted">{{ c.error }}</span>{% endif %}
+    </td>
+    <td>{{ c.attempts }}</td>
+    <td class="muted">{{ c.duration_ms }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">아직 도구 호출이 없어요.</p>
+{% endif %}

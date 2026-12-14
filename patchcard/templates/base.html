@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PatchCard{% endblock %}</title>
+<script src="https://unpkg.com/htmx.org@2.0.4" crossorigin="anonymous"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#677084; --line:#e2e5eb;
+          --accent:#e4572e; --ok:#2f8f5b; --err:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:var(--ink); color:#fff; padding:12px 24px; display:flex; gap:24px; align-items:center; }
+  header .logo { font-weight:700; letter-spacing:.3px; }
+  header .logo span { color:var(--accent); }
+  header nav a { color:#cfd5e1; text-decoration:none; margin-right:16px; font-size:14px; }
+  header nav a.on { color:#fff; font-weight:600; }
+  main { max-width:1100px; margin:24px auto; padding:0 20px; display:grid; gap:20px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  h2 { font-size:17px; margin:0 0 12px; }
+  h3 { font-size:15px; margin:0 0 8px; }
+  .muted { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  button, .btn { font:inherit; font-size:13px; padding:5px 10px; border-radius:6px; border:1px solid var(--line);
+           background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--err); }
+  input { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  form.inline { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .error { color:var(--err); background:#fdecea; padding:8px 10px; border-radius:6px; font-size:14px; }
+  .notice { color:var(--ok); background:#e8f5ee; padding:8px 10px; border-radius:6px; font-size:14px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#eef0f4; color:var(--muted); margin-right:4px; }
+  .tag.patch { background:#fff1ec; color:var(--accent); }
+  .ok { color:var(--ok); } .fail { color:var(--err); }
+  details summary { cursor:pointer; }
+  pre.body { white-space:pre-wrap; font-family:inherit; font-size:13px; background:#fafbfc; border:1px solid var(--line);
+             border-radius:6px; padding:10px; max-height:360px; overflow:auto; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  .htmx-request .spin { display:inline; } .spin { display:none; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Patch<span>Card</span></div>
+  <nav>
+    <a class="on" href="/watchlist">워치리스트</a>
+    <a class="muted" title="마일스톤 2에서 추가">실행 (준비 중)</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<h2>{{ game.name }} 공지 <span class="muted">Steam 공식 공지 · 최신순</span></h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}
+<p class="notice">
+  최근 7일 공지 {{ result.fetched }}건을 가져왔어요. 새로 저장 {{ result.new }}건, 이미 있던 공지 {{ result.skipped_existing }}건.
+  {% if result.truncated %}<br>더 많은 공지가 있을 수 있어요 (가져오기 상한에 닿음).{% endif %}
+</p>
+{% endif %}
+{% if items %}
+<table>
+  <thead><tr><th style="width:140px">게시 (KST)</th><th>제목</th><th style="width:90px">상태</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+  <tr>
+    <td class="muted">{{ it.published_at | kst }}</td>
+    <td>
+      <details>
+        <summary>
+          <strong>{{ it.title }}</strong>
+          {% for t in it.tags %}<span class="tag {% if t == 'patchnotes' %}patch{% endif %}">{{ t }}</span>{% endfor %}
+        </summary>
+        <p class="muted" style="margin:6px 0">
+          원문 {{ it.raw_contents|length }}자 → 정제 {{ it.clean_text|length }}자 ·
+          <a href="{{ it.url }}" target="_blank" rel="noopener">원문 보기</a>
+        </p>
+        <pre class="body">{{ it.clean_text }}</pre>
+      </details>
+    </td>
+    <td class="muted">{{ it.status }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">저장된 공지가 없어요.</p>
+{% endif %}

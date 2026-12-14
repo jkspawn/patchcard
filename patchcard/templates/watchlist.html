@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}워치리스트 · PatchCard{% endblock %}
+{% block content %}
+<section>
+  <h2>워치리스트 <span class="muted">경쟁작 최대 10개 · Steam 공식 공지만 수집</span></h2>
+  <div id="games" hx-get="/partials/games" hx-trigger="games-changed from:body">
+    {% include "_games.html" %}
+  </div>
+</section>
+
+<div class="grid2">
+  <section>
+    <h2>게임 추가</h2>
+    <p class="muted">이름으로 검색한 뒤 후보 중 맞는 게임을 직접 고르세요. 이름이 비슷한 게임(예: Hades / Hades II)이 많아요.</p>
+    <form class="inline" hx-post="/watchlist/search" hx-target="#candidates">
+      <input name="term" placeholder="게임 이름 (예: Deadlock)" required maxlength="100">
+      <button class="primary">검색</button><span class="spin">검색 중…</span>
+    </form>
+    <div id="candidates" style="margin-top:12px"></div>
+    <details style="margin-top:14px">
+      <summary class="muted">appid 직접 입력 (검색이 안 될 때)</summary>
+      <form class="inline" style="margin-top:8px" hx-post="/watchlist" hx-target="#games">
+        <input name="appid" placeholder="appid" inputmode="numeric" size="10" required>
+        <input name="name" placeholder="게임 이름" required>
+        <button>추가</button>
+      </form>
+    </details>
+  </section>
+
+  <section>
+    <h2>우리 게임 프로필 <span class="muted">시사점 작성 기준 · 가상의 게임</span></h2>
+    {% if profile %}
+    <table>
+      <tr><th>이름</th><td>{{ profile.name }}</td></tr>
+      <tr><th>장르</th><td>{{ profile.genre }}</td></tr>
+      <tr><th>플랫폼</th><td>{{ profile.platform }}</td></tr>
+      <tr><th>BM</th><td>{{ profile.bm }}</td></tr>
+      <tr><th>운영</th><td>{{ profile.live_ops }}</td></tr>
+      <tr><th>소개</th><td>{{ profile.pitch }}</td></tr>
+    </table>
+    {% else %}
+    <p class="muted">프로필이 없어요. <code>uv run python -m patchcard.seed</code>로 기본값을 넣을 수 있어요.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section id="news">
+  <h2>수집한 공지</h2>
+  <p class="muted">워치리스트에서 "최근 {{ collect_days }}일 수집" 또는 "공지 보기"를 누르세요.</p>
+</section>
+
+<section>
+  <h2>최근 도구 호출 <span class="muted">입력 검증 · 재시도 · 실패가 모두 여기 기록돼요</span></h2>
+  <div hx-get="/partials/toolcalls" hx-trigger="load, toolcalls-changed from:body"></div>
+</section>
+{% endblock %}

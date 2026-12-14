@@ -1,0 +1,19 @@
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if candidates %}
+<p class="muted">"{{ term }}" 검색 결과 — 맞는 게임을 골라 추가하세요.</p>
+<table>
+  {% for c in candidates %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td class="muted"><a href="https://store.steampowered.com/app/{{ c.appid }}" target="_blank" rel="noopener">{{ c.appid }}</a></td>
+    <td style="text-align:right">
+      <form hx-post="/watchlist" hx-target="#games">
+        <input type="hidden" name="appid" value="{{ c.appid }}">
+        <input type="hidden" name="name" value="{{ c.name }}">
+        <button class="primary">이 게임 추가</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}

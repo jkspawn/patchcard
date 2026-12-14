@@ -1,0 +1,27 @@
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
+{% if games %}
+<table>
+  <thead><tr><th>게임</th><th>appid</th><th>저장된 공지</th><th>마지막 수집 (KST)</th><th></th></tr></thead>
+  <tbody>
+  {% for g in games %}
+    <tr>
+      <td><strong>{{ g.name }}</strong></td>
+      <td><a href="https://store.steampowered.com/app/{{ g.appid }}" target="_blank" rel="noopener">{{ g.appid }}</a></td>
+      <td>{{ counts.get(g.appid, 0) }}</td>
+      <td>{{ g.last_fetched_at | kst }}</td>
+      <td style="white-space:nowrap">
+        <button class="primary" hx-post="/watchlist/{{ g.appid }}/collect" hx-target="#news">최근 7일 수집</button>
+        <button hx-get="/watchlist/{{ g.appid }}/news" hx-target="#news">공지 보기</button>
+        <button class="danger" hx-post="/watchlist/{{ g.appid }}/remove" hx-target="#games"
+                hx-confirm="{{ g.name }}을(를) 워치리스트에서 제거할까요?">제거</button>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">{{ games|length }} / 10개</p>
+{% else %}
+<p class="muted">등록된 게임이 없어요. 아래에서 검색해 추가하거나 <code>uv run python -m patchcard.seed</code>로 기본 8종을 넣으세요.</p>
+{% endif %}
+{% if clear_candidates %}<div id="candidates" hx-swap-oob="true"></div>{% endif %}
