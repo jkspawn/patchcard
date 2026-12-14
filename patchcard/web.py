@@ -106,6 +106,8 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
 
     app = FastAPI(title="PatchCard")
     auth = Auth(settings.app_password if auth_password is None else auth_password, settings.session_secret)
+    if settings.require_auth and not auth.enabled:
+        raise RuntimeError("REQUIRE_AUTH=1인데 APP_PASSWORD가 비어 있습니다. 배포 환경에서는 비밀번호가 필수입니다.")
     app.add_middleware(AuthMiddleware, auth=auth)
     app.state.session_factory = SessionLocal
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))

@@ -44,7 +44,8 @@ class PlaywrightRenderer:
 
         out: list[bytes] = []
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            # 컨테이너의 /dev/shm은 작아서(64MB) 기본 설정이면 Chromium이 죽을 수 있다
+            browser = p.chromium.launch(args=["--disable-dev-shm-usage"])
             try:
                 page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
                 for html in htmls:

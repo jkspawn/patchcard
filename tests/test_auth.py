@@ -82,3 +82,25 @@ def test_disabled_auth_shows_warning(tmp_path):
     r = c.get("/watchlist")
     assert r.status_code == 200 and "인증이 꺼져 있어요" in r.text
     assert c.get("/login").status_code == 303
+
+
+def test_require_auth_refuses_to_start_without_password(tmp_path):
+    from patchcard.config import settings
+    object.__setattr__(settings, "require_auth", True)
+    with pytest.raises(RuntimeError, match="APP_PASSWORD"):
+        make(tmp_path, password="")
+    make(tmp_path, password="pw")  # 비밀번호가 있으면 뜬다
+
+
+def test_client_ip_uses_proxy_appended_value(tmp_path):
+    from starlette.requests import Request
+    from patchcard.auth import client_ip
+    req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"6.6.6.6, 203.0.113.9")], "client": ("10.0.0.1", 1)})
+    assert client_ip(req) == "203.0.113.9"  # 클라이언트가 위조한 맨 앞 값이 아니라 프록시가 붙인 값
+
+
+def test_normalize_db_url():
+    from patchcard.db import normalize_url
+    assert normalize_url("postgres://u:p@h/db?sslmode=require") == "postgresql+psycopg://u:p@h/db?sslmode=require"
+    assert normalize_url("postgresql://u@h/db").startswith("postgresql+psycopg://")
+    assert normalize_url("sqlite:///x.db") == "sqlite:///x.db"

@@ -1,0 +1,31 @@
+# Render 블루프린트: 무료 웹 서비스 1개 (Docker). DB는 Neon 무료 Postgres를 DATABASE_URL로 연결한다.
+# sync: false인 값은 Render 대시보드에서 직접 넣는다 (저장소에 비밀 값을 두지 않는다).
+services:
+  - type: web
+    name: patchcard
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: REQUIRE_AUTH
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CRON_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DISCORD_TEST_WEBHOOK_URL
+        sync: false
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: LLM_MAX_CALLS
+        value: "60"

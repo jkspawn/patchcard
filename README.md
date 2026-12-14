@@ -48,6 +48,9 @@ uv run python -m patchcard.evals report           # eval/REPORT.md 만들기
 - 공지 본문은 게임사 저작물이라 커밋하지 않는다 (`eval/cache/`, gitignore). 없으면 실험할 때 Steam에서 다시 받는다.
 - 에이전트 실험은 설정마다 따로 둔 작업 DB(`eval/work/`)에서 돌아 개발 DB를 건드리지 않는다. Gemini 하루 한도에 닿으면 저장하고 멈춘다.
 
+## 배포
+Render(무료 Docker 웹 서비스) + Neon(무료 Postgres) + GitHub Actions(매주 월 09:00 KST 실행). 순서는 [`DEPLOY.md`](DEPLOY.md).
+
 ## 인증
 - `APP_PASSWORD`를 넣으면 모든 화면이 로그인 뒤에만 열린다 (`patchcard/auth.py`). 비우면 꺼지고 화면 상단에 경고가 뜬다.
 - 세션은 서명된 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 7일). 비밀번호를 바꾸면 기존 로그인은 모두 풀린다.

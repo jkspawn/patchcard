@@ -1,0 +1,64 @@
+# 푸시마다: 테스트(실제 Postgres 포함) + 배포용 Docker 이미지 빌드·기동 확인
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: patchcard_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run playwright install --with-deps chromium
+      - name: Tests
+        env:
+          PATCHCARD_TEST_PG_URL: postgresql://postgres:postgres@localhost:5432/patchcard_test
+        run: uv run pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: patchcard
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t patchcard .
+      - name: Container starts and protects pages
+        run: |
+          docker run -d --name pc --network host \
+            -e DATABASE_URL=postgres://postgres:postgres@localhost:5432/patchcard \
+            -e REQUIRE_AUTH=1 -e APP_PASSWORD=ci-only-password -e PORT=8000 patchcard
+          for i in $(seq 1 30); do curl -fs localhost:8000/healthz && break; sleep 2; done
+          curl -fs localhost:8000/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/watchlist)" = "303"
+      - name: Real card render inside the container (Korean font)
+        run: |
+          docker exec pc sh -c "fc-list :lang=ko family | grep -q 'Noto Sans CJK KR' && echo 'korean font ok'"
+          docker exec pc python -c "
+          from patchcard.cards.render import PlaywrightRenderer
+          png = PlaywrightRenderer().render(['<p style=\"font-family:Noto Sans CJK KR\">패치카드</p>'])[0]
+          assert png[:4] == b'\\x89PNG', png[:8]
+          print('rendered', len(png), 'bytes')"
+      - if: always()
+        run: docker logs pc || true

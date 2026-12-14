@@ -70,8 +70,12 @@ class Auth:
 
 
 def client_ip(request: Request) -> str:
+    """로그인 잠금에 쓰는 IP. X-Forwarded-For의 맨 앞 값은 클라이언트가 마음대로 넣을 수 있으므로,
+    배포 환경의 프록시가 덧붙인 맨 뒤 값을 쓴다."""
     fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?")
+    if fwd:
+        return fwd.split(",")[-1].strip()
+    return request.client.host if request.client else "?"
 
 
 def is_https(request: Request) -> bool:

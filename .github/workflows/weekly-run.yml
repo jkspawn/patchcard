@@ -1,0 +1,42 @@
+# 매주 월요일 09:00 KST(= 월요일 00:00 UTC)에 배포된 PatchCard에 정기 실행을 요청한다.
+# 실행은 '검토 대기'에서 멈춘다. 디스코드 발송은 사람이 검토 화면에서 승인해야만 일어난다.
+# 필요한 저장소 Secrets: PATCHCARD_URL (예: https://patchcard.onrender.com), CRON_TOKEN
+name: weekly-run
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      goal:
+        description: "실행 목표 (비우면 기본: 워치리스트 전체 최근 7일)"
+        required: false
+        default: ""
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wake the service (free instances sleep when idle)
+        env:
+          URL: ${{ secrets.PATCHCARD_URL }}
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS --max-time 30 "$URL/healthz"; then echo; echo "awake"; exit 0; fi
+            echo "not ready yet ($i)"; sleep 15
+          done
+          echo "service did not wake up"; exit 1
+      - name: Start a run
+        env:
+          URL: ${{ secrets.PATCHCARD_URL }}
+          TOKEN: ${{ secrets.CRON_TOKEN }}
+          GOAL: ${{ github.event.inputs.goal }}
+        run: |
+          body=$(jq -n --arg goal "${GOAL:-}" '{goal: $goal}')
+          code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 60 \
+            -X POST "$URL/api/runs" -H "Content-Type: application/json" -H "X-Cron-Token: $TOKEN" -d "$body")
+          cat resp.json; echo
+          test "$code" = "202"

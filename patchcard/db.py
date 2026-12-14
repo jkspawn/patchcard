@@ -10,13 +10,25 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_url(url: str) -> str:
+    """Neon·Render가 주는 postgres://, postgresql:// 주소를 psycopg 3 드라이버 주소로 바꾼다."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 def make_engine(url: str) -> Engine:
+    url = normalize_url(url)
     if url.startswith("sqlite"):
         path = url.removeprefix("sqlite:///")
         if path and path != ":memory:" and not url.startswith("sqlite://:"):
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         return create_engine(url, connect_args={"check_same_thread": False})
-    return create_engine(url, pool_pre_ping=True)
+    # 무료 Postgres(Neon)는 쉬면 연결을 끊으므로 매번 확인하고, 오래된 연결은 버린다
+    # prepare_threshold=None: Neon의 풀링 주소(PgBouncer)를 써도 prepared statement 충돌이 나지 않게 한다
+    return create_engine(url, pool_pre_ping=True, pool_recycle=300, pool_size=3, max_overflow=2,
+                         connect_args={"prepare_threshold": None})
 
 
 def ensure_columns(engine: Engine) -> list[str]:
