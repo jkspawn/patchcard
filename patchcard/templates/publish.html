@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}발송 확인 · 실행 #{{ run.id }} · PatchCard{% endblock %}
+{% block content %}
+<section>
+  <h2>실행 #{{ run.id }} 발송 확인 <span class="badge b-{{ run.status }}">{{ run.status }}</span></h2>
+  <p><a href="/runs/{{ run.id }}/review">← 카드 검토</a></p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if result %}
+    <p class="notice">{{ "테스트" if channel_name == "test" else "실제" }} 채널로 {{ result.sent|length }}장을 보냈어요.
+      {% if result.skipped %}건너뜀 {{ result.skipped|length }}장.{% endif %}</p>
+    {% if result.failed %}<p class="error">실패 {{ result.failed|length }}장:
+      {% for g, msg in result.failed.items() %}<br>{{ g[-6:] }}: {{ msg }}{% endfor %}<br>실패한 카드는 승인 상태로 남아 있어 다시 보낼 수 있어요.</p>{% endif %}
+  {% endif %}
+  {% if waiting %}<p class="muted">아직 검토하지 않은 카드 {{ waiting|length }}장은 이번 발송에 포함되지 않아요.</p>{% endif %}
+</section>
+
+<section>
+  <h2>보낼 카드 {{ ready|length }}장 <span class="muted">승인한 카드만 · 한 번에 최대 10장</span></h2>
+  {% if ready %}
+  <div style="display:flex; gap:12px; flex-wrap:wrap">
+    {% for it in ready %}
+    <div style="width:200px"><img src="/cards/{{ it.gid }}.png?v={{ it.rendered_at.timestamp() if it.rendered_at else 0 }}" style="width:200px; border-radius:6px; border:1px solid var(--line)">
+      <div class="muted" style="font-size:12px">{{ games.get(it.appid, it.appid) }} · {{ it.card.title }}</div></div>
+    {% endfor %}
+  </div>
+  <h3 style="margin-top:16px">먼저 보낼 요약 메시지</h3>
+  <pre class="body">{{ header }}</pre>
+
+  {% if channels %}
+  <form method="post" action="/runs/{{ run.id }}/publish" style="margin-top:12px">
+    <p>
+      {% for key, masked in channels %}
+      <label style="margin-right:16px"><input type="radio" name="channel" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+        {{ "테스트 채널" if key == "test" else "실제 채널" }} <span class="muted">({{ masked }})</span></label>
+      {% endfor %}
+    </p>
+    <p><label><input type="checkbox" name="confirm"> 위 요약 메시지와 카드 {{ ready|length }}장을 선택한 디스코드 채널로 보냅니다. 보낸 메시지는 이 화면에서 되돌릴 수 없어요.</label></p>
+    <button class="primary">디스코드로 보내기</button>
+  </form>
+  {% else %}
+  <p class="error">디스코드 웹훅이 설정되지 않았어요. <code>.env</code>에 <code>DISCORD_TEST_WEBHOOK_URL</code> 또는 <code>DISCORD_WEBHOOK_URL</code>을 넣고 서버를 다시 시작하세요.</p>
+  {% endif %}
+  {% else %}
+  <p class="muted">승인한 카드가 없어요. 카드 검토 화면에서 승인하세요.</p>
+  {% endif %}
+</section>
+
+{% if sent %}
+<section>
+  <h2>이미 보낸 카드 {{ sent|length }}장</h2>
+  <ul>{% for it in sent %}<li>{{ games.get(it.appid, it.appid) }} · {{ it.card.title }} <span class="muted">{{ it.sent_at | kst }}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

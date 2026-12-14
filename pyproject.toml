@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.7",
     "python-dotenv>=1.0",
     "python-multipart>=0.0.9",
+    "playwright>=1.66.0",
 ]
 
 [dependency-groups]

@@ -21,9 +21,27 @@
 - 화면: 실행 목록, 실행 상세(계획, 분석 결과, LLM·도구 타임라인, 2초마다 자동 갱신)
 - `POST /api/runs`: cron용. `X-Cron-Token` 헤더가 `CRON_TOKEN`과 같아야 한다
 
+## 마일스톤 3 (완료): 카드·검토·발송
+- 카드 렌더링 (`patchcard/cards/`): HTML 템플릿 → Playwright(헤드리스 Chromium) → 1080×1350 PNG, DB에 저장
+  - 파이프라인에 `rendering` 단계 추가. 이미지가 없는 카드만 만들기 때문에 이어하기에 안전하다
+- 검토 화면 (H2, `/runs/{id}/review`): 카드 미리보기 옆에서 제목·요약·시사점·중요도 수정 → 자동으로 다시 렌더링
+  - 근거 인용은 고칠 수 없다. `flagged` 카드는 "직접 확인했어요"를 체크해야 승인된다
+  - 승인·반려는 되돌릴 수 있고, 승인한 카드는 되돌리기 전까지 고칠 수 없다
+- 발송 확인 (H3, `/runs/{id}/publish`): 보낼 카드·요약 메시지·채널(웹훅은 가려서 표시)을 보여 주고, 확인란 체크 후에만 보낸다
+  - `send_discord`는 에이전트에 노출하지 않는 외부 발송 도구. 승인한 카드만 보내고, 보낸 카드는 다시 보내지 않는다
+  - 카드 문구 속 `@everyone` 같은 멘션은 동작하지 않게 막는다. 429는 `retry_after`만큼 기다린다
+- DB에 새 컬럼이 생기면 서버 시작 때 자동으로 추가한다 (`ensure_columns`, nullable 컬럼만)
+
+## 인증
+- `APP_PASSWORD`를 넣으면 모든 화면이 로그인 뒤에만 열린다 (`patchcard/auth.py`). 비우면 꺼지고 화면 상단에 경고가 뜬다.
+- 세션은 서명된 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 7일). 비밀번호를 바꾸면 기존 로그인은 모두 풀린다.
+- 로그인 실패가 IP당 10분에 5번을 넘으면 10분 동안 막는다. 로그인 뒤 이동 주소는 이 사이트 안으로만 허용한다.
+- 예외: `/login`, `/healthz`, `/api/runs`(`CRON_TOKEN`으로 따로 보호).
+
 ## 실행
 ```powershell
 uv sync
+uv run playwright install chromium   # 카드 렌더링용 (처음 한 번)
 uv run python -m patchcard.seed      # 기본 워치리스트 8종 + 가상 프로필
 uv run uvicorn patchcard.main:app --reload
 ```

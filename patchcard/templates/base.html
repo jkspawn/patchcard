@@ -28,6 +28,7 @@
            background:#fff; cursor:pointer; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
   button.danger { color:var(--err); }
+  select { font:inherit; font-size:14px; padding:5px; border:1px solid var(--line); border-radius:6px; }
   input { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
   form.inline { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .error { color:var(--err); background:#fdecea; padding:8px 10px; border-radius:6px; font-size:14px; }
@@ -42,6 +43,9 @@
   @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
   .badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:10px; background:#eef0f4; color:var(--muted); }
   .b-patch, .b-verified, .b-awaiting_review, .b-done { background:#e8f5ee; color:var(--ok); }
+  .b-approved, .b-sent { background:#e8f5ee; color:var(--ok); }
+  .b-rejected { background:#eceef2; color:#677084; }
+  .b-rendering, .b-publishing { background:#e8f0fe; color:#2a5bd7; }
   .b-flagged, .b-failed { background:#fdecea; color:var(--err); }
   .b-partial { background:#fff4e0; color:#b26a00; }
   .b-collecting, .b-analyzing, .b-planned { background:#e8f0fe; color:#2a5bd7; }
@@ -61,7 +65,15 @@
     <a class="{% if nav == 'watchlist' %}on{% endif %}" href="/watchlist">워치리스트</a>
     <a class="{% if nav == 'runs' %}on{% endif %}" href="/runs">실행</a>
   </nav>
+  {% if auth_enabled %}
+  <form method="post" action="/logout" style="margin-left:auto"><button style="background:transparent; color:#cfd5e1; border-color:#3a4256">로그아웃</button></form>
+  {% endif %}
 </header>
+{% if not auth_enabled %}
+<div style="background:#fff4e0; color:#8a5300; padding:8px 24px; font-size:13px">
+  인증이 꺼져 있어요 (APP_PASSWORD 없음). 로컬 개발용으로만 쓰고, 배포할 때는 반드시 APP_PASSWORD를 설정하세요.
+</div>
+{% endif %}
 <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

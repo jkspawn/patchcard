@@ -31,6 +31,9 @@ class FakeSteam:
         self.requests: list[httpx.Request] = []
         # 경로별로 앞으로 돌려줄 강제 응답 (실패 주입용)
         self.forced: dict[str, list[Callable[[httpx.Request], httpx.Response]]] = {}
+        # 디스코드 웹훅 흉내
+        self.discord_requests: list[httpx.Request] = []
+        self.discord_queue: list[httpx.Response] = []
 
     def transport(self) -> httpx.MockTransport:
         return httpx.MockTransport(self.handle)
@@ -42,6 +45,12 @@ class FakeSteam:
         self.forced.setdefault(path_part, []).append(response)
 
     def handle(self, request: httpx.Request) -> httpx.Response:
+        if request.url.host == "discord.com":
+            request.read()
+            self.discord_requests.append(request)
+            if self.discord_queue:
+                return self.discord_queue.pop(0)
+            return httpx.Response(200, json={"id": str(len(self.discord_requests))})
         self.requests.append(request)
         for part, queue in self.forced.items():
             if part in request.url.path and queue:

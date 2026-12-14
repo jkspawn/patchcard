@@ -7,6 +7,7 @@ from patchcard.models import NewsItem, Run
 from patchcard.seed import seed
 from patchcard.web import create_app
 from tests.fakellm import SmartProvider
+from tests.fakerender import FakeRenderer
 from tests.fakesteam import FakeSteam, news_item, ts
 
 
@@ -24,7 +25,8 @@ def make(tmp_path, providers, monkeypatch=None):
     ]
     fake.news[730] = [news_item("c1", recent(1), title="CS2 Patch", contents="[p]Fixed smoke grenade lineups[/p]")]
     app = create_app(database_url=f"sqlite:///{tmp_path / 't.db'}", http_client=fake.client(),
-                     sleep=lambda s: None, providers=providers, run_executor=lambda fn: fn())
+                     sleep=lambda s: None, providers=providers, run_executor=lambda fn: fn(),
+                     renderer=FakeRenderer(), webhooks={})
     with app.state.session_factory() as s:
         seed(s)
     return fake, app, TestClient(app)

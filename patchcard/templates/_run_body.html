@@ -4,6 +4,12 @@
     {% if active %}<span class="muted">· 진행 중 (2초마다 갱신)</span>{% endif %}</h2>
   <p><strong>목표</strong> {{ run.goal or "(없음 · 기본 계획)" }}</p>
   {% if run.error %}<p class="error">{{ run.error }}</p>{% endif %}
+  {% if run.status in ("awaiting_review", "publishing", "done") %}
+  <p style="margin:8px 0">
+    <a class="btn" href="/runs/{{ run.id }}/review" style="text-decoration:none; color:inherit"><strong>카드 검토</strong>{% if review_waiting %} · 대기 {{ review_waiting }}장{% endif %}</a>
+    <a class="btn" href="/runs/{{ run.id }}/publish" style="text-decoration:none; color:inherit">발송 확인{% if approved %} · 승인 {{ approved }}장{% endif %}</a>
+  </p>
+  {% endif %}
   {% if resumable %}
   <form method="post" action="/runs/{{ run.id }}/resume"><button class="primary">이어서 실행</button>
     <span class="muted">마지막으로 끝난 단계 다음부터 다시 시작해요.</span></form>
@@ -25,7 +31,7 @@
 </section>
 
 <section>
-  <h2>공지 분석 결과 <span class="muted">중요도순 · 검토·승인은 마일스톤 3에서 추가</span></h2>
+  <h2>공지 분석 결과 <span class="muted">중요도순</span></h2>
   {% if items %}
   <table>
     <thead><tr><th style="width:130px">게임</th><th>공지 · 판단</th><th style="width:70px">중요도</th><th style="width:90px">상태</th></tr></thead>

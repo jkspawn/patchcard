@@ -1,0 +1,68 @@
+<div class="review" style="display:grid; grid-template-columns: 340px 1fr; gap:22px;">
+  <div>
+    {% if it.card_png %}
+      <a href="/cards/{{ it.gid }}.png" target="_blank"><img src="/cards/{{ it.gid }}.png?v={{ it.rendered_at.timestamp() if it.rendered_at else 0 }}"
+         alt="카드 미리보기" style="width:340px; border-radius:8px; border:1px solid var(--line)"></a>
+    {% else %}
+      <div class="muted" style="width:340px; height:425px; border:1px dashed var(--line); border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px">
+        카드 이미지 없음{% if it.render_error %}<br><span class="fail">{{ it.render_error }}</span>{% endif %}
+      </div>
+    {% endif %}
+    {% if it.status not in ("approved", "sent") %}
+    <button style="margin-top:8px" hx-post="/items/{{ it.gid }}/render" hx-target="#card-{{ it.gid }}">카드 다시 만들기</button>
+    {% endif %}
+  </div>
+  <div>
+    <h3>{{ game_name }} · <a href="{{ steam_news_url(it.appid, it.gid) }}" target="_blank" rel="noopener">{{ it.title }}</a>
+      <span class="badge b-{{ it.status }}">{{ it.status }}</span></h3>
+    <p class="muted">{{ it.published_at | kst }} · {{ verdict_labels.get(it.verdict, it.verdict) }} ·
+      {% for c in it.categories or [] %}{{ category_labels.get(c, c) }} {% endfor %} · {{ it.verdict_reason }}</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
+    {% if it.status == "flagged" %}<p class="error">⚠ {{ it.flag_reason }} — 원문과 아래 근거를 직접 확인하세요.</p>{% endif %}
+    {% if it.send_error %}<p class="error">발송 오류: {{ it.send_error }}</p>{% endif %}
+
+    {% set locked = it.status in ("approved", "sent", "rejected") %}
+    <form hx-post="/items/{{ it.gid }}/edit" hx-target="#card-{{ it.gid }}">
+      <table>
+        <tr><th style="width:80px">제목</th>
+          <td><input name="title" value="{{ it.card.title }}" maxlength="40" style="width:100%" {% if locked %}disabled{% endif %}></td></tr>
+        {% for line in it.card.summary %}
+        <tr><th>요약 {{ loop.index }}</th>
+          <td><input name="line_{{ loop.index0 }}" value="{{ line.text }}" maxlength="120" style="width:100%" {% if locked %}disabled{% endif %}>
+            <div class="quote" style="margin-top:4px">근거: “{{ line.quote }}”</div></td></tr>
+        {% endfor %}
+        <tr><th>시사점</th>
+          <td><textarea name="implication" rows="3" maxlength="200" {% if locked %}disabled{% endif %}>{{ it.card.implication }}</textarea>
+            <div class="muted">{{ it.card.implication|length }} / 200자 · 카드에는 4줄까지 보여요 (대략 110자)</div></td></tr>
+        <tr><th>중요도</th>
+          <td><select name="importance" {% if locked %}disabled{% endif %}>{% for n in range(1, 6) %}<option value="{{ n }}" {% if n == it.importance %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></td></tr>
+      </table>
+      {% if not locked %}<button style="margin-top:8px">저장하고 카드 다시 만들기</button>{% endif %}
+    </form>
+
+    <details style="margin-top:10px"><summary class="muted">원문 본문 보기</summary>
+      <pre class="body">{{ it.clean_text }}{% if it.extra_text %}
+
+--- 보충 수집 ---
+{{ it.extra_text }}{% endif %}</pre></details>
+
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+      {% if it.status in ("verified", "flagged") %}
+      <form class="inline" hx-post="/items/{{ it.gid }}/approve" hx-target="#card-{{ it.gid }}">
+        {% if it.status == "flagged" %}<label class="muted"><input type="checkbox" name="confirm_flagged"> 원문과 근거를 직접 확인했어요</label>{% endif %}
+        <input name="note" placeholder="메모 (선택)" size="18">
+        <button class="primary">승인</button>
+      </form>
+      <form class="inline" hx-post="/items/{{ it.gid }}/reject" hx-target="#card-{{ it.gid }}">
+        <button class="danger">반려</button>
+      </form>
+      {% elif it.status in ("approved", "rejected") %}
+      <span class="muted">{{ "승인" if it.status == "approved" else "반려" }} · {{ it.reviewed_at | kst }}{% if it.review_note %} · {{ it.review_note }}{% endif %}</span>
+      <button hx-post="/items/{{ it.gid }}/reopen" hx-target="#card-{{ it.gid }}">되돌리기</button>
+      {% elif it.status == "sent" %}
+      <span class="ok">발송함 · {{ it.sent_at | kst }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

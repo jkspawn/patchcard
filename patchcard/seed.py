@@ -7,7 +7,7 @@ from __future__ import annotations
 from sqlalchemy.orm import Session, sessionmaker
 
 from .config import settings
-from .db import Base, make_engine
+from .db import Base, ensure_columns, make_engine
 from .models import Game, GameProfile
 
 DEFAULT_WATCHLIST: list[tuple[int, str]] = [
@@ -61,6 +61,7 @@ def seed(session: Session) -> tuple[int, bool]:
 def main() -> None:
     engine = make_engine(settings.database_url)
     Base.metadata.create_all(engine)
+    ensure_columns(engine)
     with sessionmaker(engine)() as s:
         added, created = seed(s)
     print(f"게임 {added}개 추가, 프로필 {'생성' if created else '유지'}")

@@ -1,6 +1,6 @@
 """실행 파이프라인 (상태 기계). 단계마다 DB에 체크포인트를 남겨 끊겨도 이어서 할 수 있다.
 
-planned → collecting → analyzing → awaiting_review  (렌더링·발송은 마일스톤 3)
+planned → collecting → analyzing → rendering → awaiting_review → (사람 승인 후) publishing → done
 LLM 상한·제공자 장애는 partial, 그 밖의 예외는 failed. 둘 다 resume으로 이어서 한다.
 """
 from __future__ import annotations
@@ -13,6 +13,8 @@ import httpx
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
+from ..cards.render import CardRenderer
+from ..cards.service import render_items
 from ..llm.router import LLMRouter
 from ..llm.types import BudgetExceeded, LLMUnavailable
 from ..models import Game, ItemStatus, NewsItem, Run, RunStatus, utcnow
@@ -25,7 +27,7 @@ from .planner import make_plan
 
 log = logging.getLogger(__name__)
 
-FINAL_STATES = {RunStatus.AWAITING_REVIEW, RunStatus.DONE}
+FINAL_STATES = {RunStatus.AWAITING_REVIEW, RunStatus.PUBLISHING, RunStatus.DONE}
 MAX_ITEMS_PER_RUN = 30
 
 
@@ -35,6 +37,7 @@ class Deps:
     steam: SteamClient
     http: httpx.Client
     llm: LLMRouter | None
+    renderer: CardRenderer | None = None
 
 
 def create_run(session: Session, goal: str, trigger: str) -> Run:
@@ -105,6 +108,15 @@ def execute_run(deps: Deps, run_id: int) -> str:
             focus = run.plan.get("focus", "")
         for gid in gids:
             analyze_item(sf, deps.llm, deps.http, gid, run_id=run_id, focus=focus)
+
+        # 4) 카드 렌더링 (PNG가 없는 카드만 → 이어하기 안전)
+        with sf() as s:
+            run = s.get(Run, run_id)
+            _save(s, run, status=RunStatus.RENDERING)
+            pending = [it.gid for it in run_items(s, run)
+                       if it.card and it.card_png is None and it.status != ItemStatus.REJECTED]
+        if deps.renderer is not None and pending:
+            render_items(sf, deps.renderer, pending)
 
         with sf() as s:
             _save(s, s.get(Run, run_id), status=RunStatus.AWAITING_REVIEW)

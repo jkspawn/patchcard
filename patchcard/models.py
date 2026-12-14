@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -113,6 +113,15 @@ class NewsItem(Base):
     submit_attempts: Mapped[int] = mapped_column(Integer, default=0)
     analyzed_run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id"), nullable=True)
     analyzed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # ---- 카드 렌더링·검토·발송 (마일스톤 3) ----
+    card_png: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    rendered_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    render_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    send_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class ToolCall(Base):

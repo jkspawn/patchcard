@@ -21,6 +21,10 @@ class Settings:
     groq_api_key: str = field(default_factory=lambda: os.getenv("GROQ_API_KEY", ""))
     groq_model: str = field(default_factory=lambda: os.getenv("GROQ_MODEL", ""))
     llm_max_calls: int = field(default_factory=lambda: int(os.getenv("LLM_MAX_CALLS", "60")))
+    discord_webhook_url: str = field(default_factory=lambda: os.getenv("DISCORD_WEBHOOK_URL", ""))
+    discord_test_webhook_url: str = field(default_factory=lambda: os.getenv("DISCORD_TEST_WEBHOOK_URL", ""))
+    app_password: str = field(default_factory=lambda: os.getenv("APP_PASSWORD", ""))
+    session_secret: str = field(default_factory=lambda: os.getenv("SESSION_SECRET", ""))
     cron_token: str = field(default_factory=lambda: os.getenv("CRON_TOKEN", ""))
 
 
