@@ -75,4 +75,4 @@ uv run pytest -q
 테스트는 가짜 Steam 서버(`tests/fakesteam.py`)와 가짜 LLM(`tests/fakellm.py`)을 써서 네트워크와 API 키 없이 돌아갑니다.
 
 ## 설정
-`.env.example`을 `.env`로 복사해 고칩니다. 배포 때는 `DATABASE_URL`을 Neon Postgres로 바꿉니다 (Postgres 드라이버는 배포 마일스톤에서 추가).
+`.env.example`을 `.env`로 복사해 고칩니다. 배포 환경의 DB는 `DEPLOY.md`를 따릅니다 (Render Postgres가 자동 연결됨).
