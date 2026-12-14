@@ -76,12 +76,14 @@ class ToolRunner:
         session_factory: sessionmaker[Session],
         *,
         run_id: int | None = None,
+        item_gid: str | None = None,
         retry: RetryPolicy = RetryPolicy(),
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self.tools = {t.name: t for t in tools}
         self.session_factory = session_factory
         self.run_id = run_id
+        self.item_gid = item_gid
         self.retry = retry
         self.sleep = sleep
 
@@ -130,7 +132,7 @@ class ToolRunner:
         # 호출 로그는 별도 세션으로 바로 커밋한다. 본 작업이 실패해도 로그는 남아야 한다.
         with self.session_factory() as s:
             s.add(ToolCall(
-                run_id=self.run_id, tool=tool, input=input_, ok=ok,
+                run_id=self.run_id, item_gid=self.item_gid, tool=tool, input=input_, ok=ok,
                 output_summary=output_summary, error_kind=error_kind, error=error,
                 attempts=attempts, duration_ms=int((time.perf_counter() - started) * 1000),
             ))

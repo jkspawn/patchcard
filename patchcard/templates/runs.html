@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}실행 · PatchCard{% endblock %}
+{% block content %}
+<section>
+  <h2>새 실행</h2>
+  {% if not llm_ready %}
+  <p class="error">LLM이 설정되지 않았어요. <code>.env</code>에 <code>GEMINI_API_KEY</code>를 넣고 서버를 다시 시작하세요. 지금 실행하면 계획과 수집 전에 '부분 완료'로 멈춰요.</p>
+  {% else %}
+  <p class="muted">사용할 LLM: {{ llm_names }}</p>
+  {% endif %}
+  <form method="post" action="/runs">
+    <textarea name="goal" rows="2" maxlength="500" placeholder="예: 지난 2주간 히어로 슈터 경쟁작 밸런스 변경 위주로 정리해줘 (비우면 전체 게임 7일)"></textarea>
+    <div style="margin-top:8px"><button class="primary">실행 시작</button></div>
+  </form>
+</section>
+<section>
+  <h2>실행 기록</h2>
+  {% if runs %}
+  <table>
+    <thead><tr><th>#</th><th>목표</th><th>방식</th><th>상태</th><th>시작 (KST)</th></tr></thead>
+    <tbody>
+    {% for r in runs %}
+    <tr>
+      <td><a href="/runs/{{ r.id }}">{{ r.id }}</a></td>
+      <td><a href="/runs/{{ r.id }}">{{ r.goal or "(정기 기본 계획)" }}</a></td>
+      <td class="muted">{{ "수동" if r.trigger == "manual" else "정기" }}</td>
+      <td><span class="badge b-{{ r.status }}">{{ r.status }}</span></td>
+      <td class="muted">{{ r.created_at | kst }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">아직 실행이 없어요.</p>{% endif %}
+</section>
+{% endblock %}

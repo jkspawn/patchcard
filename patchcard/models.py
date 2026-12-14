@@ -49,6 +49,8 @@ class Game(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     added_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     last_fetched_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # fetch_url이 읽어도 되는 공식 사이트 도메인 (Steam 도메인은 항상 허용)
+    official_domains: Mapped[list[str]] = mapped_column(JSON, default=list)
 
 
 class GameProfile(Base):
@@ -98,6 +100,19 @@ class NewsItem(Base):
     clean_text: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20), default=ItemStatus.FETCHED)
     fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # fetch_url로 보충한 본문 (근거 검증에도 쓴다)
+    extra_text: Mapped[str] = mapped_column(Text, default="")
+
+    # ---- 분석 결과 (에이전트가 submit_analysis로 제출) ----
+    verdict: Mapped[str | None] = mapped_column(String(20), nullable=True)  # patch|event|sale_marketing|other
+    verdict_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    categories: Mapped[list[str]] = mapped_column(JSON, default=list)
+    importance: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    card: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    flag_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    submit_attempts: Mapped[int] = mapped_column(Integer, default=0)
+    analyzed_run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id"), nullable=True)
+    analyzed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class ToolCall(Base):
@@ -107,6 +122,7 @@ class ToolCall(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id"), nullable=True, index=True)
+    item_gid: Mapped[str | None] = mapped_column(String(40), nullable=True)
     tool: Mapped[str] = mapped_column(String(60))
     input: Mapped[dict[str, Any]] = mapped_column(JSON)
     ok: Mapped[bool] = mapped_column(Boolean)
@@ -115,4 +131,25 @@ class ToolCall(Base):
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     attempts: Mapped[int] = mapped_column(Integer, default=1)
     duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class LLMCall(Base):
+    """LLM 호출 로그 (실패·재시도·예비 전환 포함)."""
+
+    __tablename__ = "llm_calls"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id"), nullable=True, index=True)
+    item_gid: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    provider: Mapped[str] = mapped_column(String(30))
+    model: Mapped[str] = mapped_column(String(80))
+    purpose: Mapped[str] = mapped_column(String(30))  # plan | analyze
+    ok: Mapped[bool] = mapped_column(Boolean)
+    error_kind: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    response_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    latency_ms: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

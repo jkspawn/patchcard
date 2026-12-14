@@ -16,6 +16,12 @@ class Settings:
     )
     steam_country: str = field(default_factory=lambda: os.getenv("STEAM_COUNTRY", "KR"))
     http_timeout: float = field(default_factory=lambda: float(os.getenv("HTTP_TIMEOUT", "15")))
+    gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
+    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+    groq_api_key: str = field(default_factory=lambda: os.getenv("GROQ_API_KEY", ""))
+    groq_model: str = field(default_factory=lambda: os.getenv("GROQ_MODEL", ""))
+    llm_max_calls: int = field(default_factory=lambda: int(os.getenv("LLM_MAX_CALLS", "60")))
+    cron_token: str = field(default_factory=lambda: os.getenv("CRON_TOKEN", ""))
 
 
 settings = Settings()

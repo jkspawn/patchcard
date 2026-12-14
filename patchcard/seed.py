@@ -21,6 +21,17 @@ DEFAULT_WATCHLIST: list[tuple[int, str]] = [
     (252490, "Rust"),
 ]
 
+OFFICIAL_DOMAINS: dict[int, list[str]] = {
+    570: ["dota2.com"],
+    730: ["counter-strike.net"],
+    578080: ["pubg.com"],
+    1172470: ["ea.com"],
+    2694490: ["pathofexile.com"],
+    230410: ["warframe.com"],
+    2767030: ["marvelrivals.com"],
+    252490: ["rust.facepunch.com"],
+}
+
 DEFAULT_PROFILE = dict(
     name="Project Ember (가칭)",
     genre="5대5 히어로 슈터",
@@ -34,9 +45,12 @@ DEFAULT_PROFILE = dict(
 def seed(session: Session) -> tuple[int, bool]:
     added = 0
     for appid, name in DEFAULT_WATCHLIST:
-        if session.get(Game, appid) is None:
-            session.add(Game(appid=appid, name=name))
+        game = session.get(Game, appid)
+        if game is None:
+            session.add(Game(appid=appid, name=name, official_domains=OFFICIAL_DOMAINS.get(appid, [])))
             added += 1
+        elif not game.official_domains:
+            game.official_domains = OFFICIAL_DOMAINS.get(appid, [])
     profile_created = session.get(GameProfile, 1) is None
     if profile_created:
         session.add(GameProfile(id=1, **DEFAULT_PROFILE))
