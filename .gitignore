@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/
 output/
+eval/cache/
+eval/work/
+eval_*.log

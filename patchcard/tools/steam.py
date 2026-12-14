@@ -130,14 +130,14 @@ class SteamClient:
                 continue
         return SearchAppOutput(candidates=candidates[:5])
 
-    def fetch_news(self, inp: FetchNewsInput) -> FetchNewsOutput:
-        since_ts = int(datetime.combine(inp.since, time.min, tzinfo=UTC).timestamp())
+    def collect(self, appid: int, since_ts: int, *, max_pages: int | None = None) -> tuple[list[_RawNewsItem], bool]:
+        """since_ts 이후 공식 공지를 최신순으로 모은다. (목록, 페이지 상한에 닿았는지)"""
         collected: dict[str, _RawNewsItem] = {}
         enddate: int | None = None
         hit_page_cap = True
-        for _ in range(self.max_pages):
+        for _ in range(max_pages or self.max_pages):
             params: dict[str, Any] = {
-                "appid": inp.appid, "count": PAGE_SIZE, "maxlength": 0,
+                "appid": appid, "count": PAGE_SIZE, "maxlength": 0,
                 "feeds": OFFICIAL_FEED, "format": "json",
             }
             if enddate is not None:
@@ -161,8 +161,11 @@ class SteamClient:
                 hit_page_cap = False
                 break
             enddate = oldest - 1
+        return sorted(collected.values(), key=lambda it: it.date, reverse=True), hit_page_cap
 
-        ordered = sorted(collected.values(), key=lambda it: it.date, reverse=True)
+    def fetch_news(self, inp: FetchNewsInput) -> FetchNewsOutput:
+        since_ts = int(datetime.combine(inp.since, time.min, tzinfo=UTC).timestamp())
+        ordered, hit_page_cap = self.collect(inp.appid, since_ts)
         truncated = hit_page_cap or len(ordered) > inp.limit
         entries = [
             NewsEntry(gid=it.gid, title=it.title, url=it.url, author=it.author,

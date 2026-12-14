@@ -145,7 +145,7 @@ def test_fetch_url_allowlist_and_saves_extra_text(sf):
 
 def test_read_item_text_chunks(sf):
     with sf() as s:
-        long = "\n\n".join(f"para {i} " + "z" * 900 for i in range(20))
+        long = "\n\n".join(f"para {i} " + "z" * 900 for i in range(50))
         s.get(NewsItem, "g1").clean_text = long
         s.commit()
     tk = ItemToolkit(sf, "g1", no_http())
@@ -171,3 +171,12 @@ def test_plan_defaults_and_validation(sf):
     assert "형식 오류" in make_plan(r, "x", gs)["note"]
     r = LLMRouter([ScriptedProvider([LLMError("auth", "k")])], sf, sleep=lambda s: None)
     assert "기본 계획" in make_plan(r, "x", gs)["note"]
+
+
+def test_card_dropped_for_non_patch_verdict(sf):
+    from patchcard.tools.analysis import SubmitAnalysisInput
+    tk = ItemToolkit(sf, "g1", httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500))))
+    out = tk.submit_analysis(SubmitAnalysisInput.model_validate({**PATCH, "verdict": "sale_marketing"}))
+    assert out.accepted and out.status == "judged"
+    got = item(sf)
+    assert got.card is None and got.status == ItemStatus.JUDGED

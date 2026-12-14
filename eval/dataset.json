@@ -1,0 +1,424 @@
+[
+  {
+    "gid": "1851729137112094",
+    "appid": 570,
+    "game": "Dota 2",
+    "title": "NEW HERO: BEX & BOGG",
+    "url": "https://store.steampowered.com/news/app/570/view/1851729137112094",
+    "published_at": "2026-12-09T22:08:52Z",
+    "date_ts": 1796854132,
+    "tags": []
+  },
+  {
+    "gid": "1842212951298513",
+    "appid": 570,
+    "game": "Dota 2",
+    "title": "The International 2026 Grand Champions",
+    "url": "https://store.steampowered.com/news/app/570/view/1842212951298513",
+    "published_at": "2026-08-27T01:07:42Z",
+    "date_ts": 1787792862,
+    "tags": []
+  },
+  {
+    "gid": "1839676055886687",
+    "appid": 570,
+    "game": "Dota 2",
+    "title": "Gameplay Patch 7.41e and Summer Scrub",
+    "url": "https://store.steampowered.com/news/app/570/view/1839676055886687",
+    "published_at": "2026-07-30T23:58:15Z",
+    "date_ts": 1785455895,
+    "tags": []
+  },
+  {
+    "gid": "1839676055886685",
+    "appid": 570,
+    "game": "Dota 2",
+    "title": "The International: Predictions, Fantasy, and Supporter Bundles",
+    "url": "https://store.steampowered.com/news/app/570/view/1839676055886685",
+    "published_at": "2026-07-30T23:57:48Z",
+    "date_ts": 1785455868,
+    "tags": []
+  },
+  {
+    "gid": "1836506165566626",
+    "appid": 570,
+    "game": "Dota 2",
+    "title": "Dota 2 Update - 7/1/2026",
+    "url": "https://store.steampowered.com/news/app/570/view/1836506165566626",
+    "published_at": "2026-07-01T23:26:01Z",
+    "date_ts": 1782948361,
+    "tags": [
+      "patchnotes"
+    ]
+  },
+  {
+    "gid": "1849827110421973",
+    "appid": 730,
+    "game": "Counter-Strike 2",
+    "title": "The Cobbled Road to Singapore",
+    "url": "https://store.steampowered.com/news/app/730/view/1849827110421973",
+    "published_at": "2026-11-17T23:38:40Z",
+    "date_ts": 1794958720,
+    "tags": [
+      "mod_reviewed",
+      "ModAct_1890460210_1794960080_0",
+      "mod_require_rereview"
+    ]
+  },
+  {
+    "gid": "1844751498226015",
+    "appid": 730,
+    "game": "Counter-Strike 2",
+    "title": "Counter-Strike 2 Update",
+    "url": "https://store.steampowered.com/news/app/730/view/1844751498226015",
+    "published_at": "2026-09-25T21:54:54Z",
+    "date_ts": 1790373294,
+    "tags": [
+      "patchnotes"
+    ]
+  },
+  {
+    "gid": "1844751498216926",
+    "appid": 730,
+    "game": "Counter-Strike 2",
+    "title": "Rush Hour",
+    "url": "https://store.steampowered.com/news/app/730/view/1844751498216926",
+    "published_at": "2026-09-22T23:38:37Z",
+    "date_ts": 1790120317,
+    "tags": []
+  },
+  {
+    "gid": "1836506165571358",
+    "appid": 730,
+    "game": "Counter-Strike 2",
+    "title": "The Jackass Sticker Capsule",
+    "url": "https://store.steampowered.com/news/app/730/view/1836506165571358",
+    "published_at": "2026-07-03T19:48:06Z",
+    "date_ts": 1783108086,
+    "tags": []
+  },
+  {
+    "gid": "1836506165564136",
+    "appid": 730,
+    "game": "Counter-Strike 2",
+    "title": "Team Falcons' Finale",
+    "url": "https://store.steampowered.com/news/app/730/view/1836506165564136",
+    "published_at": "2026-07-01T02:58:04Z",
+    "date_ts": 1782874684,
+    "tags": []
+  },
+  {
+    "gid": "1851095567583956",
+    "appid": 578080,
+    "game": "PUBG: BATTLEGROUNDS",
+    "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
+    "url": "https://store.steampowered.com/news/app/578080/view/1851095567583956",
+    "published_at": "2026-12-06T10:09:16Z",
+    "date_ts": 1796551756,
+    "tags": []
+  },
+  {
+    "gid": "1851095567567499",
+    "appid": 578080,
+    "game": "PUBG: BATTLEGROUNDS",
+    "title": "PGC 2026: Survival Stage Day 1 is LIVE!",
+    "url": "https://store.steampowered.com/news/app/578080/view/1851095567567499",
+    "published_at": "2026-12-02T08:35:16Z",
+    "date_ts": 1796200516,
+    "tags": []
+  },
+  {
+    "gid": "1850460853002005",
+    "appid": 578080,
+    "game": "PUBG: BATTLEGROUNDS",
+    "title": "December Store Update 2026",
+    "url": "https://store.steampowered.com/news/app/578080/view/1850460853002005",
+    "published_at": "2026-12-01T06:00:02Z",
+    "date_ts": 1796104802,
+    "tags": []
+  },
+  {
+    "gid": "1848664643339943",
+    "appid": 578080,
+    "game": "PUBG: BATTLEGROUNDS",
+    "title": "[Dev Letter] Anti-Cheat Update - Combating Cheat Distribution and Ban Evasion",
+    "url": "https://store.steampowered.com/news/app/578080/view/1848664643339943",
+    "published_at": "2026-11-05T06:00:34Z",
+    "date_ts": 1793858434,
+    "tags": []
+  },
+  {
+    "gid": "1847286114031762",
+    "appid": 578080,
+    "game": "PUBG: BATTLEGROUNDS",
+    "title": "PGS 10: The Predator, Virtus.pro",
+    "url": "https://store.steampowered.com/news/app/578080/view/1847286114031762",
+    "published_at": "2026-10-22T08:42:21Z",
+    "date_ts": 1792658541,
+    "tags": []
+  },
+  {
+    "gid": "1846018067934613",
+    "appid": 1172470,
+    "game": "Apex Legends",
+    "title": "An Update from the Anti Cheat Team - 10/09/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/1846018067934613",
+    "published_at": "2026-10-09T20:40:35Z",
+    "date_ts": 1791578435,
+    "tags": []
+  },
+  {
+    "gid": "1846018067931592",
+    "appid": 1172470,
+    "game": "Apex Legends",
+    "title": "Apex Legends: 10/08/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/1846018067931592",
+    "published_at": "2026-10-08T22:33:00Z",
+    "date_ts": 1791498780,
+    "tags": []
+  },
+  {
+    "gid": "1841579228663844",
+    "appid": 1172470,
+    "game": "Apex Legends",
+    "title": "Apex Legends: Latest Updates - 08/19/2026 - 3:30pm PT",
+    "url": "https://store.steampowered.com/news/app/1172470/view/1841579228663844",
+    "published_at": "2026-08-19T22:29:53Z",
+    "date_ts": 1787178593,
+    "tags": [
+      "patchnotes"
+    ]
+  },
+  {
+    "gid": "1839676055898013",
+    "appid": 1172470,
+    "game": "Apex Legends",
+    "title": "Gear up for Apex Legends™: Season 30 with EA Play* for $0.99",
+    "url": "https://store.steampowered.com/news/app/1172470/view/1839676055898013",
+    "published_at": "2026-08-04T17:26:08Z",
+    "date_ts": 1785864368,
+    "tags": []
+  },
+  {
+    "gid": "1839041357038656",
+    "appid": 1172470,
+    "game": "Apex Legends",
+    "title": "Apex Legends: Marked Gameplay Trailer",
+    "url": "https://store.steampowered.com/news/app/1172470/view/1839041357038656",
+    "published_at": "2026-07-28T15:47:52Z",
+    "date_ts": 1785253672,
+    "tags": []
+  },
+  {
+    "gid": "1849827110447849",
+    "appid": 2694490,
+    "game": "Path of Exile 2",
+    "title": "ExileCon 2026 Developer Panels",
+    "url": "https://store.steampowered.com/news/app/2694490/view/1849827110447849",
+    "published_at": "2026-11-24T21:10:38Z",
+    "date_ts": 1795554638,
+    "tags": []
+  },
+  {
+    "gid": "1847920302236292",
+    "appid": 2694490,
+    "game": "Path of Exile 2",
+    "title": "Path of Exile 2 1.0 Full Reveal - Watch ExileCon 2026 on November 6 PST",
+    "url": "https://store.steampowered.com/news/app/2694490/view/1847920302236292",
+    "published_at": "2026-10-29T20:29:18Z",
+    "date_ts": 1793305758,
+    "tags": []
+  },
+  {
+    "gid": "1842846814451732",
+    "appid": 2694490,
+    "game": "Path of Exile 2",
+    "title": "Thank You! Gamescom Cologne 2026 Recap",
+    "url": "https://store.steampowered.com/news/app/2694490/view/1842846814451732",
+    "published_at": "2026-09-06T22:11:01Z",
+    "date_ts": 1788732661,
+    "tags": [
+      "mod_reviewed",
+      "ModAct_487176015_1788732948_0",
+      "mod_require_rereview"
+    ]
+  },
+  {
+    "gid": "1836506165569121",
+    "appid": 2694490,
+    "game": "Path of Exile 2",
+    "title": "0.5.4b Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2694490/view/1836506165569121",
+    "published_at": "2026-07-02T22:00:25Z",
+    "date_ts": 1783029625,
+    "tags": [
+      "patchnotes"
+    ]
+  },
+  {
+    "gid": "1836506165547582",
+    "appid": 2694490,
+    "game": "Path of Exile 2",
+    "title": "Path of Exile 2 0.5.4 Patch Preview",
+    "url": "https://store.steampowered.com/news/app/2694490/view/1836506165547582",
+    "published_at": "2026-06-25T01:55:20Z",
+    "date_ts": 1782352520,
+    "tags": []
+  },
+  {
+    "gid": "1851729137111087",
+    "appid": 230410,
+    "game": "Warframe",
+    "title": "Warframe: Tau - Free Update Available Now",
+    "url": "https://store.steampowered.com/news/app/230410/view/1851729137111087",
+    "published_at": "2026-12-09T16:36:48Z",
+    "date_ts": 1796834208,
+    "tags": [
+      "vo_marketing_message",
+      "mod_reviewed",
+      "ModAct_1847323374_1796834403_0",
+      "ModAct_487176015_1796853017_4",
+      "mod_require_rereview"
+    ]
+  },
+  {
+    "gid": "1850460853004828",
+    "appid": 230410,
+    "game": "Warframe",
+    "title": "Tennobaum 2026",
+    "url": "https://store.steampowered.com/news/app/230410/view/1850460853004828",
+    "published_at": "2026-12-01T19:18:26Z",
+    "date_ts": 1796152706,
+    "tags": []
+  },
+  {
+    "gid": "1847920302235936",
+    "appid": 230410,
+    "game": "Warframe",
+    "title": "Nidus Prime and Saryn Prime Enter Prime Resurgence",
+    "url": "https://store.steampowered.com/news/app/230410/view/1847920302235936",
+    "published_at": "2026-10-29T18:15:38Z",
+    "date_ts": 1793297738,
+    "tags": []
+  },
+  {
+    "gid": "1842846814456669",
+    "appid": 230410,
+    "game": "Warframe",
+    "title": "Devstream 197 Overview",
+    "url": "https://store.steampowered.com/news/app/230410/view/1842846814456669",
+    "published_at": "2026-09-08T20:05:54Z",
+    "date_ts": 1788897954,
+    "tags": []
+  },
+  {
+    "gid": "1835871199304839",
+    "appid": 230410,
+    "game": "Warframe",
+    "title": "Our Refreshed Refer a Friend Program",
+    "url": "https://store.steampowered.com/news/app/230410/view/1835871199304839",
+    "published_at": "2026-06-18T16:27:53Z",
+    "date_ts": 1781800073,
+    "tags": []
+  },
+  {
+    "gid": "1851729137113923",
+    "appid": 2767030,
+    "game": "Marvel Rivals",
+    "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+    "url": "https://store.steampowered.com/news/app/2767030/view/1851729137113923",
+    "published_at": "2026-12-10T10:14:01Z",
+    "date_ts": 1796897641,
+    "tags": []
+  },
+  {
+    "gid": "1847286114035848",
+    "appid": 2767030,
+    "game": "Marvel Rivals",
+    "title": "Art Vision Vol. 06 // Behind The Scenes (Part 2): Dedication and Passion",
+    "url": "https://store.steampowered.com/news/app/2767030/view/1847286114035848",
+    "published_at": "2026-10-23T10:30:39Z",
+    "date_ts": 1792751439,
+    "tags": []
+  },
+  {
+    "gid": "1846018067929021",
+    "appid": 2767030,
+    "game": "Marvel Rivals",
+    "title": "Season 10.5: New Modes and Halloween // Dev Vision Vol. 22 | Marvel Rivals",
+    "url": "https://store.steampowered.com/news/app/2767030/view/1846018067929021",
+    "published_at": "2026-10-08T09:51:17Z",
+    "date_ts": 1791453077,
+    "tags": []
+  },
+  {
+    "gid": "1846018067929016",
+    "appid": 2767030,
+    "game": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261009 Balance Post",
+    "url": "https://store.steampowered.com/news/app/2767030/view/1846018067929016",
+    "published_at": "2026-10-08T09:50:55Z",
+    "date_ts": 1791453055,
+    "tags": []
+  },
+  {
+    "gid": "1842846814442388",
+    "appid": 2767030,
+    "game": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20260903 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/1842846814442388",
+    "published_at": "2026-09-03T06:26:19Z",
+    "date_ts": 1788416779,
+    "tags": []
+  },
+  {
+    "gid": "1851095567574560",
+    "appid": 252490,
+    "game": "Rust",
+    "title": "SKIN DEEP",
+    "url": "https://store.steampowered.com/news/app/252490/view/1851095567574560",
+    "published_at": "2026-12-03T18:40:37Z",
+    "date_ts": 1796323237,
+    "tags": []
+  },
+  {
+    "gid": "1845383656383226",
+    "appid": 252490,
+    "game": "Rust",
+    "title": "LIVESTOCK",
+    "url": "https://store.steampowered.com/news/app/252490/view/1845383656383226",
+    "published_at": "2026-10-01T17:31:41Z",
+    "date_ts": 1790875901,
+    "tags": []
+  },
+  {
+    "gid": "1842846814444168",
+    "appid": 252490,
+    "game": "Rust",
+    "title": "BREACH AND CLEAR",
+    "url": "https://store.steampowered.com/news/app/252490/view/1842846814444168",
+    "published_at": "2026-09-03T17:26:33Z",
+    "date_ts": 1788456393,
+    "tags": []
+  },
+  {
+    "gid": "1840310314342737",
+    "appid": 252490,
+    "game": "Rust",
+    "title": "POWER TRIP",
+    "url": "https://store.steampowered.com/news/app/252490/view/1840310314342737",
+    "published_at": "2026-08-06T17:44:49Z",
+    "date_ts": 1786038289,
+    "tags": []
+  },
+  {
+    "gid": "1836506165568689",
+    "appid": 252490,
+    "game": "Rust",
+    "title": "COMMON GROUND",
+    "url": "https://store.steampowered.com/news/app/252490/view/1836506165568689",
+    "published_at": "2026-07-02T17:44:21Z",
+    "date_ts": 1783014261,
+    "tags": []
+  }
+]

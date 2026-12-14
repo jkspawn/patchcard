@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}평가 라벨링 · PatchCard{% endblock %}
+{% block content %}
+<section>
+  <h2>평가 데이터셋 라벨링 <span class="muted">검토 {{ done }} / {{ entries|length }}건{% if drafts %} · 초안 {{ drafts }}건{% endif %}</span></h2>
+  <p class="muted">공지마다 정답을 붙여 주세요. 모델의 판단은 일부러 보여 주지 않아요. 판단 기준은 에이전트 프롬프트와 같아요.
+    정답은 <code>eval/labels.json</code>에 저장돼요.</p>
+  {% if not entries %}<p class="error">데이터셋이 없어요. <code>uv run python -m patchcard.evals build</code>를 먼저 실행하세요.</p>{% endif %}
+  {% if drafts %}<p class="notice">Claude가 먼저 채운 초안 정답이 {{ drafts }}건 있어요. 하나씩 열어 맞으면 그대로, 틀리면 고쳐서 저장하세요. 저장해야 검토한 것으로 셉니다.</p>{% endif %}
+  {% if first_todo %}<p><a class="btn" href="/eval/{{ first_todo }}" style="text-decoration:none; color:inherit"><strong>다음 검토할 공지부터 →</strong></a></p>{% endif %}
+  <table>
+    <thead><tr><th>#</th><th style="width:150px">게임</th><th>제목</th><th style="width:90px">태그</th><th style="width:170px">정답</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+    {% set l = labels.get(e.gid) %}
+    <tr>
+      <td class="muted">{{ loop.index }}</td>
+      <td>{{ e.game }}</td>
+      <td><a href="/eval/{{ e.gid }}">{{ e.title }}</a></td>
+      <td>{% for t in e.tags %}<span class="tag {% if t == 'patchnotes' %}patch{% endif %}">{{ t }}</span>{% endfor %}</td>
+      <td>{% if l %}{% if l.source == "claude_draft" %}<span class="tag">초안</span> {% elif l.changed_from_draft %}<span class="tag patch">고침</span> {% endif %}<span class="badge b-{{ l.verdict }}">{{ verdict_labels.get(l.verdict, l.verdict) }}</span>
+        {% for c in l.categories %}<span class="tag">{{ category_labels.get(c, c) }}</span>{% endfor %}
+        {% if l.importance %}<span class="muted">· {{ l.importance }}</span>{% endif %}
+        {% else %}<span class="muted">-</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

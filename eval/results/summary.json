@@ -1,0 +1,841 @@
+[
+  {
+    "config": "tags_rule",
+    "n": 40,
+    "accuracy": 0.125,
+    "patch_precision": 1.0,
+    "patch_recall": 0.21052631578947367,
+    "patch_f1": 0.34782608695652173,
+    "confusion": {
+      "patch": {
+        "patch": 4,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 15
+      },
+      "event": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 7
+      },
+      "sale_marketing": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 13
+      },
+      "other": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 1
+      }
+    },
+    "mistakes": [
+      {
+        "gid": "1851729137112094",
+        "game": "Dota 2",
+        "title": "NEW HERO: BEX & BOGG",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1842212951298513",
+        "game": "Dota 2",
+        "title": "The International 2026 Grand Champions",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1839676055886687",
+        "game": "Dota 2",
+        "title": "Gameplay Patch 7.41e and Summer Scrub",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1839676055886685",
+        "game": "Dota 2",
+        "title": "The International: Predictions, Fantasy, and Supporter Bundles",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1849827110421973",
+        "game": "Counter-Strike 2",
+        "title": "The Cobbled Road to Singapore",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1844751498216926",
+        "game": "Counter-Strike 2",
+        "title": "Rush Hour",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165571358",
+        "game": "Counter-Strike 2",
+        "title": "The Jackass Sticker Capsule",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165564136",
+        "game": "Counter-Strike 2",
+        "title": "Team Falcons' Finale",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567583956",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567567499",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGC 2026: Survival Stage Day 1 is LIVE!",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1850460853002005",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "December Store Update 2026",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1847286114031762",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGS 10: The Predator, Virtus.pro",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067934613",
+        "game": "Apex Legends",
+        "title": "An Update from the Anti Cheat Team - 10/09/2026",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067931592",
+        "game": "Apex Legends",
+        "title": "Apex Legends: 10/08/2026",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1839676055898013",
+        "game": "Apex Legends",
+        "title": "Gear up for Apex Legends™: Season 30 with EA Play* for $0.99",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1839041357038656",
+        "game": "Apex Legends",
+        "title": "Apex Legends: Marked Gameplay Trailer",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1849827110447849",
+        "game": "Path of Exile 2",
+        "title": "ExileCon 2026 Developer Panels",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1847920302236292",
+        "game": "Path of Exile 2",
+        "title": "Path of Exile 2 1.0 Full Reveal - Watch ExileCon 2026 on November 6 PST",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814451732",
+        "game": "Path of Exile 2",
+        "title": "Thank You! Gamescom Cologne 2026 Recap",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165547582",
+        "game": "Path of Exile 2",
+        "title": "Path of Exile 2 0.5.4 Patch Preview",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1851729137111087",
+        "game": "Warframe",
+        "title": "Warframe: Tau - Free Update Available Now",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1850460853004828",
+        "game": "Warframe",
+        "title": "Tennobaum 2026",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1847920302235936",
+        "game": "Warframe",
+        "title": "Nidus Prime and Saryn Prime Enter Prime Resurgence",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814456669",
+        "game": "Warframe",
+        "title": "Devstream 197 Overview",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1835871199304839",
+        "game": "Warframe",
+        "title": "Our Refreshed Refer a Friend Program",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1851729137113923",
+        "game": "Marvel Rivals",
+        "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1847286114035848",
+        "game": "Marvel Rivals",
+        "title": "Art Vision Vol. 06 // Behind The Scenes (Part 2): Dedication and Passion",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067929021",
+        "game": "Marvel Rivals",
+        "title": "Season 10.5: New Modes and Halloween // Dev Vision Vol. 22 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067929016",
+        "game": "Marvel Rivals",
+        "title": "Marvel Rivals Version 20261009 Balance Post",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814442388",
+        "game": "Marvel Rivals",
+        "title": "Marvel Rivals Version 20260903 Patch Notes",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567574560",
+        "game": "Rust",
+        "title": "SKIN DEEP",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1845383656383226",
+        "game": "Rust",
+        "title": "LIVESTOCK",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814444168",
+        "game": "Rust",
+        "title": "BREACH AND CLEAR",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1840310314342737",
+        "game": "Rust",
+        "title": "POWER TRIP",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165568689",
+        "game": "Rust",
+        "title": "COMMON GROUND",
+        "gold": "patch",
+        "pred": "other"
+      }
+    ],
+    "category_precision": null,
+    "category_recall": 0.0,
+    "category_f1": null,
+    "importance_mae": null,
+    "importance_n": 0,
+    "non_patch_cards": 0,
+    "quotes": 0,
+    "quote_grounded": null,
+    "cards": 0,
+    "cards_with_bad_quote": 0,
+    "status": {
+      "judged": 40
+    },
+    "avg_llm_calls": 0.0,
+    "avg_tokens": 0.0,
+    "avg_seconds": 0.0,
+    "tool_errors": 0,
+    "tool_usage": {}
+  },
+  {
+    "config": "title_rule",
+    "n": 40,
+    "accuracy": 0.225,
+    "patch_precision": 0.75,
+    "patch_recall": 0.47368421052631576,
+    "patch_f1": 0.5806451612903226,
+    "confusion": {
+      "patch": {
+        "patch": 9,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 10
+      },
+      "event": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 7
+      },
+      "sale_marketing": {
+        "patch": 2,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 11
+      },
+      "other": {
+        "patch": 1,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 0
+      }
+    },
+    "mistakes": [
+      {
+        "gid": "1851729137112094",
+        "game": "Dota 2",
+        "title": "NEW HERO: BEX & BOGG",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1842212951298513",
+        "game": "Dota 2",
+        "title": "The International 2026 Grand Champions",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1839676055886685",
+        "game": "Dota 2",
+        "title": "The International: Predictions, Fantasy, and Supporter Bundles",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1849827110421973",
+        "game": "Counter-Strike 2",
+        "title": "The Cobbled Road to Singapore",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1844751498216926",
+        "game": "Counter-Strike 2",
+        "title": "Rush Hour",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165571358",
+        "game": "Counter-Strike 2",
+        "title": "The Jackass Sticker Capsule",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165564136",
+        "game": "Counter-Strike 2",
+        "title": "Team Falcons' Finale",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567583956",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567567499",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGC 2026: Survival Stage Day 1 is LIVE!",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1850460853002005",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "December Store Update 2026",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1848664643339943",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "[Dev Letter] Anti-Cheat Update - Combating Cheat Distribution and Ban Evasion",
+        "gold": "other",
+        "pred": "patch"
+      },
+      {
+        "gid": "1847286114031762",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "PGS 10: The Predator, Virtus.pro",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067931592",
+        "game": "Apex Legends",
+        "title": "Apex Legends: 10/08/2026",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1839676055898013",
+        "game": "Apex Legends",
+        "title": "Gear up for Apex Legends™: Season 30 with EA Play* for $0.99",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1839041357038656",
+        "game": "Apex Legends",
+        "title": "Apex Legends: Marked Gameplay Trailer",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1849827110447849",
+        "game": "Path of Exile 2",
+        "title": "ExileCon 2026 Developer Panels",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1847920302236292",
+        "game": "Path of Exile 2",
+        "title": "Path of Exile 2 1.0 Full Reveal - Watch ExileCon 2026 on November 6 PST",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814451732",
+        "game": "Path of Exile 2",
+        "title": "Thank You! Gamescom Cologne 2026 Recap",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165547582",
+        "game": "Path of Exile 2",
+        "title": "Path of Exile 2 0.5.4 Patch Preview",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1850460853004828",
+        "game": "Warframe",
+        "title": "Tennobaum 2026",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1847920302235936",
+        "game": "Warframe",
+        "title": "Nidus Prime and Saryn Prime Enter Prime Resurgence",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814456669",
+        "game": "Warframe",
+        "title": "Devstream 197 Overview",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1835871199304839",
+        "game": "Warframe",
+        "title": "Our Refreshed Refer a Friend Program",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1851729137113923",
+        "game": "Marvel Rivals",
+        "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1847286114035848",
+        "game": "Marvel Rivals",
+        "title": "Art Vision Vol. 06 // Behind The Scenes (Part 2): Dedication and Passion",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067929021",
+        "game": "Marvel Rivals",
+        "title": "Season 10.5: New Modes and Halloween // Dev Vision Vol. 22 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1851095567574560",
+        "game": "Rust",
+        "title": "SKIN DEEP",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1845383656383226",
+        "game": "Rust",
+        "title": "LIVESTOCK",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1842846814444168",
+        "game": "Rust",
+        "title": "BREACH AND CLEAR",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1840310314342737",
+        "game": "Rust",
+        "title": "POWER TRIP",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1836506165568689",
+        "game": "Rust",
+        "title": "COMMON GROUND",
+        "gold": "patch",
+        "pred": "other"
+      }
+    ],
+    "category_precision": null,
+    "category_recall": 0.0,
+    "category_f1": null,
+    "importance_mae": null,
+    "importance_n": 0,
+    "non_patch_cards": 0,
+    "quotes": 0,
+    "quote_grounded": null,
+    "cards": 0,
+    "cards_with_bad_quote": 0,
+    "status": {
+      "judged": 40
+    },
+    "avg_llm_calls": 0.0,
+    "avg_tokens": 0.0,
+    "avg_seconds": 0.0,
+    "tool_errors": 0,
+    "tool_usage": {}
+  },
+  {
+    "config": "agent_v1",
+    "n": 40,
+    "accuracy": 0.75,
+    "patch_precision": 0.8260869565217391,
+    "patch_recall": 1.0,
+    "patch_f1": 0.9047619047619047,
+    "confusion": {
+      "patch": {
+        "patch": 19,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 0
+      },
+      "event": {
+        "patch": 0,
+        "event": 6,
+        "sale_marketing": 0,
+        "other": 1
+      },
+      "sale_marketing": {
+        "patch": 4,
+        "event": 3,
+        "sale_marketing": 4,
+        "other": 2
+      },
+      "other": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 1
+      }
+    },
+    "mistakes": [
+      {
+        "gid": "1836506165564136",
+        "game": "Counter-Strike 2",
+        "title": "Team Falcons' Finale",
+        "gold": "event",
+        "pred": "other"
+      },
+      {
+        "gid": "1850460853002005",
+        "game": "PUBG: BATTLEGROUNDS",
+        "title": "December Store Update 2026",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1839041357038656",
+        "game": "Apex Legends",
+        "title": "Apex Legends: Marked Gameplay Trailer",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1849827110447849",
+        "game": "Path of Exile 2",
+        "title": "ExileCon 2026 Developer Panels",
+        "gold": "sale_marketing",
+        "pred": "event"
+      },
+      {
+        "gid": "1842846814451732",
+        "game": "Path of Exile 2",
+        "title": "Thank You! Gamescom Cologne 2026 Recap",
+        "gold": "sale_marketing",
+        "pred": "event"
+      },
+      {
+        "gid": "1836506165547582",
+        "game": "Path of Exile 2",
+        "title": "Path of Exile 2 0.5.4 Patch Preview",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1842846814456669",
+        "game": "Warframe",
+        "title": "Devstream 197 Overview",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1851729137113923",
+        "game": "Marvel Rivals",
+        "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "patch"
+      },
+      {
+        "gid": "1847286114035848",
+        "game": "Marvel Rivals",
+        "title": "Art Vision Vol. 06 // Behind The Scenes (Part 2): Dedication and Passion",
+        "gold": "sale_marketing",
+        "pred": "other"
+      },
+      {
+        "gid": "1846018067929021",
+        "game": "Marvel Rivals",
+        "title": "Season 10.5: New Modes and Halloween // Dev Vision Vol. 22 | Marvel Rivals",
+        "gold": "sale_marketing",
+        "pred": "event"
+      }
+    ],
+    "category_precision": 0.7037037037037037,
+    "category_recall": 0.926829268292683,
+    "category_f1": 0.8000000000000002,
+    "importance_mae": 0.631578947368421,
+    "importance_n": 19,
+    "non_patch_cards": 0,
+    "quotes": 55,
+    "quote_grounded": 1.0,
+    "cards": 23,
+    "cards_with_bad_quote": 0,
+    "status": {
+      "verified": 23,
+      "judged": 17
+    },
+    "avg_llm_calls": 2.075,
+    "avg_tokens": 5403.475,
+    "avg_seconds": 8.5175,
+    "tool_errors": 1,
+    "tool_usage": {
+      "verify_quotes": 29,
+      "submit_analysis": 42,
+      "fetch_url": 5,
+      "read_item_text": 1
+    }
+  },
+  {
+    "config": "agent_v2",
+    "n": 40,
+    "accuracy": 1.0,
+    "patch_precision": 1.0,
+    "patch_recall": 1.0,
+    "patch_f1": 1.0,
+    "confusion": {
+      "patch": {
+        "patch": 19,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 0
+      },
+      "event": {
+        "patch": 0,
+        "event": 7,
+        "sale_marketing": 0,
+        "other": 0
+      },
+      "sale_marketing": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 13,
+        "other": 0
+      },
+      "other": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 1
+      }
+    },
+    "mistakes": [],
+    "category_precision": 0.7111111111111111,
+    "category_recall": 0.7804878048780488,
+    "category_f1": 0.7441860465116279,
+    "importance_mae": 0.6842105263157895,
+    "importance_n": 19,
+    "non_patch_cards": 2,
+    "quotes": 48,
+    "quote_grounded": 1.0,
+    "cards": 19,
+    "cards_with_bad_quote": 0,
+    "status": {
+      "verified": 21,
+      "judged": 19
+    },
+    "avg_llm_calls": 1.425,
+    "avg_tokens": 4191.8,
+    "avg_seconds": 5.1075,
+    "tool_errors": 2,
+    "tool_usage": {
+      "submit_analysis": 44,
+      "verify_quotes": 4,
+      "fetch_url": 4,
+      "read_item_text": 2
+    }
+  },
+  {
+    "config": "agent_v2_noverify",
+    "n": 40,
+    "accuracy": 0.925,
+    "patch_precision": 1.0,
+    "patch_recall": 0.9473684210526315,
+    "patch_f1": 0.972972972972973,
+    "confusion": {
+      "patch": {
+        "patch": 18,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 1
+      },
+      "event": {
+        "patch": 0,
+        "event": 6,
+        "sale_marketing": 1,
+        "other": 0
+      },
+      "sale_marketing": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 12,
+        "other": 1
+      },
+      "other": {
+        "patch": 0,
+        "event": 0,
+        "sale_marketing": 0,
+        "other": 1
+      }
+    },
+    "mistakes": [
+      {
+        "gid": "1836506165564136",
+        "game": "Counter-Strike 2",
+        "title": "Team Falcons' Finale",
+        "gold": "event",
+        "pred": "sale_marketing"
+      },
+      {
+        "gid": "1835871199304839",
+        "game": "Warframe",
+        "title": "Our Refreshed Refer a Friend Program",
+        "gold": "patch",
+        "pred": "other"
+      },
+      {
+        "gid": "1847286114035848",
+        "game": "Marvel Rivals",
+        "title": "Art Vision Vol. 06 // Behind The Scenes (Part 2): Dedication and Passion",
+        "gold": "sale_marketing",
+        "pred": "other"
+      }
+    ],
+    "category_precision": 0.7446808510638298,
+    "category_recall": 0.875,
+    "category_f1": 0.8045977011494252,
+    "importance_mae": 0.6842105263157895,
+    "importance_n": 19,
+    "non_patch_cards": 4,
+    "quotes": 44,
+    "quote_grounded": 0.9545454545454546,
+    "cards": 18,
+    "cards_with_bad_quote": 1,
+    "status": {
+      "verified": 22,
+      "judged": 18
+    },
+    "avg_llm_calls": 1.25,
+    "avg_tokens": 3366.275,
+    "avg_seconds": 4.385,
+    "tool_errors": 2,
+    "tool_usage": {
+      "submit_analysis": 42,
+      "fetch_url": 3,
+      "read_item_text": 2
+    }
+  }
+]

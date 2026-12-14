@@ -23,7 +23,7 @@ from .cleaner import chunk_text, clean_steam_text
 STEAM_DOMAINS = ["store.steampowered.com", "steamcommunity.com"]
 MAX_REWRITES = 2          # 근거 검증 실패 후 다시 쓰기 허용 횟수
 FETCH_MAX_CHARS = 8000
-CHUNK_CHARS = 6000
+CHUNK_CHARS = 15000  # 긴 패치노트도 1~2번에 읽게 (6000이면 호출이 5~6번으로 늘었음)
 MIN_QUOTE_CHARS = 8
 
 Verdict = Literal["patch", "event", "sale_marketing", "other"]
@@ -116,13 +116,15 @@ class ItemToolkit:
     """공지 1건에 묶인 도구들. 에이전트 루프가 끝나면 finished/outcome을 본다."""
 
     def __init__(self, session_factory: sessionmaker[Session], gid: str, http: httpx.Client, *,
-                 timeout: float = 15.0) -> None:
+                 timeout: float = 15.0, check_quotes: bool = True) -> None:
         self.session_factory = session_factory
         self.gid = gid
         self.http = http
         self.timeout = timeout
         self.finished = False
         self.outcome: str | None = None
+        # False면 인용 검증을 끈다 (평가의 비교 실험용. 실제 실행에서는 항상 켠다)
+        self.check_quotes = check_quotes
         with session_factory() as s:
             item = s.get(NewsItem, gid)
             if item is None:
@@ -191,11 +193,14 @@ class ItemToolkit:
             return SubmitAnalysisOutput(
                 accepted=False, status="retry",
                 message="verdict가 patch이면 card와 categories가 필요합니다. 채워서 다시 제출하세요.")
+        if inp.verdict != "patch" and inp.card is not None:
+            # 카드는 패치 공지만 만든다. 패치가 아닌데 카드가 오면 버린다 (검토 대기열에 잘못 올라가지 않게).
+            inp = inp.model_copy(update={"card": None})
         with self.session_factory() as s:
             item = s.get(NewsItem, self.gid)
             source = f"{item.clean_text}\n{item.extra_text}"
             unverified = [line.quote for line in (inp.card.summary if inp.card else [])
-                          if not quote_found(line.quote, source)]
+                          if self.check_quotes and not quote_found(line.quote, source)]
             if unverified and item.submit_attempts < MAX_REWRITES:
                 item.submit_attempts += 1
                 s.commit()
@@ -224,6 +229,10 @@ class ItemToolkit:
                                     message="제출 완료. 더 할 일이 없습니다.")
 
     def tools(self) -> list[Tool]:
+        tools = self._all_tools()
+        return tools if self.check_quotes else [t for t in tools if t.name != "verify_quotes"]
+
+    def _all_tools(self) -> list[Tool]:
         return [
             Tool("read_item_text",
                  "공지 본문이 여러 조각으로 나뉘어 있을 때 다른 조각을 읽는다. 1번 조각은 이미 받았다.",

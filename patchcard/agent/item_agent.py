@@ -26,8 +26,9 @@ class ItemOutcome:
 
 def analyze_item(session_factory: sessionmaker[Session], llm: LLMRouter, http: httpx.Client,
                  gid: str, *, run_id: int | None, focus: str = "",
-                 max_steps: int = MAX_STEPS) -> ItemOutcome:
-    toolkit = ItemToolkit(session_factory, gid, http)
+                 max_steps: int = MAX_STEPS, system: str = ITEM_SYSTEM,
+                 check_quotes: bool = True) -> ItemOutcome:
+    toolkit = ItemToolkit(session_factory, gid, http, check_quotes=check_quotes)
     runner = ToolRunner(toolkit.tools(), session_factory, run_id=run_id, item_gid=gid)
     declarations = runner.declarations()
 
@@ -43,7 +44,7 @@ def analyze_item(session_factory: sessionmaker[Session], llm: LLMRouter, http: h
     messages: list[Message] = [UserMessage(prompt)]
     nudges = 0
     for step in range(1, max_steps + 1):
-        turn = llm.complete(ITEM_SYSTEM, messages, declarations, purpose="analyze", item_gid=gid)
+        turn = llm.complete(system, messages, declarations, purpose="analyze", item_gid=gid)
         messages.append(turn)
         if not turn.tool_calls:
             nudges += 1

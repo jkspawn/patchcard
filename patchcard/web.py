@@ -327,6 +327,9 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
         start_run(run.id)
         return JSONResponse({"run_id": run.id}, status_code=202)
 
+    from .evals.labeling import register as register_eval
+    register_eval(app, templates)
+
     # ---------------- 카드 · 검토(H2) · 발송(H3) ----------------
 
     @app.get("/cards/{gid}.png")

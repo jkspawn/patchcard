@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}라벨링 {{ index }}/{{ total }} · PatchCard{% endblock %}
+{% block content %}
+<section>
+  <p class="muted"><a href="/eval">← 목록</a> · {{ index }} / {{ total }}
+    {% if prev_gid %} · <a href="/eval/{{ prev_gid }}">이전</a>{% endif %}
+    {% if next_gid %} · <a href="/eval/{{ next_gid }}">다음</a>{% endif %}</p>
+  <h2>{{ e.game }} · <a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}</a></h2>
+  <p class="muted">{{ e.published_at[:10] }} · 태그:
+    {% for t in e.tags %}<span class="tag {% if t == 'patchnotes' %}patch{% endif %}">{{ t }}</span>{% else %}없음{% endfor %}</p>
+</section>
+
+<div class="grid2" style="grid-template-columns: 1.3fr 1fr">
+  <section>
+    <h3>본문 (정제)</h3>
+    {% if text is none %}<p class="error">캐시에 본문이 없어요. <code>uv run python -m patchcard.evals build</code>를 다시 실행하세요.</p>
+    {% else %}<pre class="body" style="max-height:70vh">{{ text }}</pre>{% endif %}
+  </section>
+  <section>
+    <h3>정답</h3>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if is_draft %}<p class="notice">Claude가 채운 <strong>초안</strong>이에요. 본문을 보고 맞으면 그대로, 틀리면 고쳐서 저장하세요.</p>{% endif %}
+    <form method="post" action="/eval/{{ e.gid }}" id="label-form">
+      <p><strong>판단</strong> <span class="muted">(키보드 1~4)</span></p>
+      {% set help = {"patch": "게임 플레이·밸런스·콘텐츠·시스템·상점이 실제로 바뀜 (패치노트, 핫픽스, 시즌 업데이트 변경 내역)",
+                     "event": "기간 한정 이벤트, 대회, 커뮤니티 행사 (게임 자체 변경 없음)",
+                     "sale_marketing": "할인, 굿즈, 트레일러, 개발자 영상. 예고·소개만 있고 구체적 변경 내역이 없으면 여기",
+                     "other": "그 밖"} %}
+      {% for v in verdicts %}
+      <label style="display:block; margin:6px 0"><input type="radio" name="verdict" value="{{ v }}" data-key="{{ loop.index }}"
+        {% if label and label.verdict == v %}checked{% endif %}> <strong>{{ loop.index }}. {{ verdict_labels.get(v, v) }}</strong>
+        <span class="muted">{{ help[v] }}</span></label>
+      {% endfor %}
+      <p style="margin-top:12px"><strong>변경 분류</strong> <span class="muted">patch일 때만 · 해당하는 것 모두</span></p>
+      {% for c in categories %}
+      <label style="margin-right:12px"><input type="checkbox" name="categories" value="{{ c }}"
+        {% if label and c in (label.categories or []) %}checked{% endif %}> {{ category_labels.get(c, c) }}</label>
+      {% endfor %}
+      <p style="margin-top:12px"><strong>중요도</strong> <span class="muted">Project Ember(히어로 슈터, 시즌·스킨 BM) 기준 · 선택</span></p>
+      <select name="importance">
+        <option value="">-</option>
+        {% for n in range(1, 6) %}<option value="{{ n }}" {% if label and label.importance|string == n|string %}selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+      <p style="margin-top:12px"><input name="note" placeholder="메모 (판단이 애매했던 이유 등)" style="width:100%" maxlength="300" value="{{ label.note if label and label.note else '' }}"></p>
+      <button class="primary" style="margin-top:10px">{% if is_draft %}확인·저장하고 다음 →{% else %}저장하고 다음 →{% endif %}</button>
+    </form>
+  </section>
+</div>
+<script>
+  document.addEventListener("keydown", (ev) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+    const r = document.querySelector(`input[name=verdict][data-key="${ev.key}"]`);
+    if (r) { r.checked = true; }
+  });
+</script>
+{% endblock %}

@@ -64,6 +64,7 @@
   <nav>
     <a class="{% if nav == 'watchlist' %}on{% endif %}" href="/watchlist">워치리스트</a>
     <a class="{% if nav == 'runs' %}on{% endif %}" href="/runs">실행</a>
+    <a class="{% if nav == 'eval' %}on{% endif %}" href="/eval">평가</a>
   </nav>
   {% if auth_enabled %}
   <form method="post" action="/logout" style="margin-left:auto"><button style="background:transparent; color:#cfd5e1; border-color:#3a4256">로그아웃</button></form>

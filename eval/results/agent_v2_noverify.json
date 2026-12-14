@@ -1,0 +1,1126 @@
+{
+  "config": "agent_v2_noverify",
+  "items": {
+    "1851729137112094": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content"
+      ],
+      "importance": 3,
+      "card_title": "신규 영웅 '벡스 앤 보그' 및 신규 난이도 추가",
+      "quotes": [
+        {
+          "quote": "Introducing BEX & BOGG, Dota's newest combined hero of two inseparable best friends",
+          "found": true
+        },
+        {
+          "quote": "He waits for you in the new Harlequin and Puppet King difficulty modes available now in the Midway of Madness.",
+          "found": true
+        },
+        {
+          "quote": "we've also added Bex & Bogg and a fresh troupe of heroes to call to the stage (along with a batch of new achievements)",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1750,
+      "output_tokens": 290,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.6,
+      "finished_at": "2026-12-14T08:21:22Z"
+    },
+    "1842212951298513": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "event",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 2449,
+      "output_tokens": 59,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:21:23Z"
+    },
+    "1839676055886687": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "system_qol",
+        "bugfix"
+      ],
+      "importance": 3,
+      "card_title": "패치 7.41e 및 Summer Scrub 업데이트 출시",
+      "quotes": [
+        {
+          "quote": "Today we're also releasing patch 7.41e.",
+          "found": true
+        },
+        {
+          "quote": "So today we're also releasing the Summer Scrub, a huge collection of new features as well as fixes for gameplay and content bugs",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 3744,
+      "output_tokens": 327,
+      "tool_calls": [
+        "fetch_url",
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.6,
+      "finished_at": "2026-12-14T08:21:26Z"
+    },
+    "1839676055886685": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "event",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 2286,
+      "output_tokens": 71,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.6,
+      "finished_at": "2026-12-14T08:21:27Z"
+    },
+    "1836506165566626": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bugfix"
+      ],
+      "importance": 2,
+      "card_title": "도타 2 업데이트: 다크 카니발 보상 및 버그 수정",
+      "quotes": [
+        {
+          "quote": "Playing Regular and Turbo games now reward Scrap tickets. 6 Scrap can be traded for a Hero ticket of your choice. Regular games reward 2, Turbo games reward 1. Scrap is rewarded regardless of winning or losing.",
+          "found": true
+        },
+        {
+          "quote": "Candyworks now displays if an offered item is already owned",
+          "found": true
+        },
+        {
+          "quote": "Players no longer need to select both high-demand roles in order to not spend a Role Queue Game for Ranked Roles. Instead, solo players need to select at least one of the high-demand roles in order to not spend a Role Queue Game.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 1,
+      "input_tokens": 3133,
+      "output_tokens": 368,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 33.3,
+      "finished_at": "2026-12-14T08:22:01Z"
+    },
+    "1849827110421973": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "bm_shop"
+      ],
+      "importance": 3,
+      "card_title": "Cobblestone 맵 복귀 및 메이저 대회 아이템 출시",
+      "quotes": [
+        {
+          "quote": "Today's update features the return of a legendary map. Welcome back, Cobblestone!",
+          "found": true
+        },
+        {
+          "quote": "Major Viewer Passes and Team and Player Autograph stickers are now available for purchase in the Major Shop!",
+          "found": true
+        },
+        {
+          "quote": "Today we are excited to release 8 new music kits from Monstercat.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1948,
+      "output_tokens": 336,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.2,
+      "finished_at": "2026-12-14T08:22:03Z"
+    },
+    "1844751498226015": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "bugfix"
+      ],
+      "importance": 2,
+      "card_title": "스텔스 재장전 사운드 버그 수정",
+      "quotes": [
+        {
+          "quote": "Fixed some cases where loud reloads would persist while trying to stealth reload.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1526,
+      "output_tokens": 169,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.3,
+      "finished_at": "2026-12-14T08:22:04Z"
+    },
+    "1844751498216926": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 4,
+      "card_title": "신규 3v3 모드, 맵 투표 방식 및 플레이 편의성 개선",
+      "quotes": [
+        {
+          "quote": "Welcome to Rush, a new fast-paced 3v3 queued mode for CS2.",
+          "found": true
+        },
+        {
+          "quote": "instead of banning down to a single map, teams will vote to pick two maps each.",
+          "found": true
+        },
+        {
+          "quote": "Reloading can now be performed silently (by holding the reload key), but with a cost--silent reloads take quite a bit longer.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1942,
+      "output_tokens": 368,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 3.3,
+      "finished_at": "2026-12-14T08:22:07Z"
+    },
+    "1836506165571358": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1546,
+      "output_tokens": 90,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.3,
+      "finished_at": "2026-12-14T08:22:09Z"
+    },
+    "1836506165564136": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1720,
+      "output_tokens": 96,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.3,
+      "finished_at": "2026-12-14T08:22:10Z"
+    },
+    "1851095567583956": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "event",
+      "categories": [
+        "other"
+      ],
+      "importance": 1,
+      "card_title": "PGC 2026 판타지 리그 및 이벤트 패스 개최",
+      "quotes": [
+        {
+          "quote": "PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world for the top spot.",
+          "found": true
+        },
+        {
+          "quote": "G-Coin rewards for 1st–3rd place have increased, and a new reward tier has been added for 101st–500th place.",
+          "found": true
+        },
+        {
+          "quote": "This Event Pass features PUBG Fantasy-related missions only. Players can earn Pass XP by completing PUBG Fantasy missions and through match playtime.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 10092,
+      "output_tokens": 823,
+      "tool_calls": [
+        "submit_analysis",
+        "submit_analysis"
+      ],
+      "tool_errors": 1,
+      "seconds": 4.0,
+      "finished_at": "2026-12-14T08:22:14Z"
+    },
+    "1851095567567499": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "event",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 4813,
+      "output_tokens": 64,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.2,
+      "finished_at": "2026-12-14T08:22:15Z"
+    },
+    "1850460853002005": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 3435,
+      "output_tokens": 110,
+      "tool_calls": [
+        "fetch_url",
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.2,
+      "finished_at": "2026-12-14T08:22:17Z"
+    },
+    "1848664643339943": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "other",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 3453,
+      "output_tokens": 117,
+      "tool_calls": [
+        "fetch_url",
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.3,
+      "finished_at": "2026-12-14T08:22:20Z"
+    },
+    "1847286114031762": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "event",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 2925,
+      "output_tokens": 80,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:22:21Z"
+    },
+    "1846018067934613": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "bugfix",
+        "system_qol"
+      ],
+      "importance": 3,
+      "card_title": "무기 익스플로잇 및 치트 대응 업데이트",
+      "quotes": [
+        {
+          "quote": "These fixes address an exploit that allowed an entire magazine to be fired in a single shot, alongside another that enabled rapid firing and reloading with the Sentinel and C.A.R. SMG beyond their intended functionality.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 1,
+      "input_tokens": 1620,
+      "output_tokens": 240,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 39.9,
+      "finished_at": "2026-12-14T08:23:00Z"
+    },
+    "1846018067931592": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "bugfix",
+        "system_qol"
+      ],
+      "importance": 2,
+      "card_title": "콘솔 플랫폼 영웅 이동 및 애니메이션 버그 수정",
+      "quotes": [
+        {
+          "quote": "Ash's dash and double jump, Sparrow's double jump, Revenant's climb and mantle, and Lifeline's run animation.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1526,
+      "output_tokens": 225,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.5,
+      "finished_at": "2026-12-14T08:23:02Z"
+    },
+    "1841579228663844": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "bugfix"
+      ],
+      "importance": 2,
+      "card_title": "블러드하운드 궁극기 가속 버그 수정",
+      "quotes": [
+        {
+          "quote": "Removed an exploit that allowed Bloodhounds to quickly access their Ult using their Level 3 Upgrades",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1496,
+      "output_tokens": 226,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.5,
+      "finished_at": "2026-12-14T08:23:04Z"
+    },
+    "1839676055898013": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1752,
+      "output_tokens": 79,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.6,
+      "finished_at": "2026-12-14T08:23:04Z"
+    },
+    "1839041357038656": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1544,
+      "output_tokens": 50,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:23:05Z"
+    },
+    "1849827110447849": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1490,
+      "output_tokens": 48,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.8,
+      "finished_at": "2026-12-14T08:23:06Z"
+    },
+    "1847920302236292": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1576,
+      "output_tokens": 62,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:23:07Z"
+    },
+    "1842846814451732": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1787,
+      "output_tokens": 61,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.7,
+      "finished_at": "2026-12-14T08:23:08Z"
+    },
+    "1836506165569121": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "bugfix"
+      ],
+      "importance": 1,
+      "card_title": "0.5.4b 패치: 보스 및 엔드게임 개선",
+      "quotes": [
+        {
+          "quote": "Removed a majority of the stun and freeze immunity windows from all versions of the Tor Gul, the Defiler boss fight.",
+          "found": true
+        },
+        {
+          "quote": "Monsters Corrupted by the Offerings to the Queen Atlas Passive Now have 100% increased Rarity of Items Dropped (from 50%).",
+          "found": true
+        },
+        {
+          "quote": "Fixed 5 client crashes.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 4413,
+      "output_tokens": 315,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.9,
+      "finished_at": "2026-12-14T08:23:09Z"
+    },
+    "1836506165547582": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1538,
+      "output_tokens": 80,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.2,
+      "finished_at": "2026-12-14T08:23:11Z"
+    },
+    "1851729137111087": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 3,
+      "card_title": "워프레임 타우 대규모 업데이트 출시",
+      "quotes": [
+        {
+          "quote": "67TH WARFRAME: BRYSKO",
+          "found": true
+        },
+        {
+          "quote": "NEW GAME MODES: Hunt down Drowner extortionists and redistribute their ill-gotten chips back to the citizens of Fornax in the new Racket game mode.",
+          "found": false
+        },
+        {
+          "quote": "NEW DAMAGE TYPES: Combine new Mods that drop throughout Tau with traditional Slash, Puncture and Impact Mods to stack your deck with entirely new Damage Types: Bind, Marrow and Rend.",
+          "found": false
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 3416,
+      "output_tokens": 312,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.5,
+      "finished_at": "2026-12-14T08:23:12Z"
+    },
+    "1850460853004828": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "event",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1508,
+      "output_tokens": 72,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.1,
+      "finished_at": "2026-12-14T08:23:13Z"
+    },
+    "1847920302235936": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1717,
+      "output_tokens": 88,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:23:14Z"
+    },
+    "1842846814456669": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "sale_marketing",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 1,
+      "card_title": "Iceblade of Narin 업데이트 개요",
+      "quotes": [
+        {
+          "quote": "Iceblade of Narin, which brings you its titular sword dancer Warframe, the six-player Glacial Defiance game mode and chillingly challenging Entropic Eximus enemies waiting aboard the Zariman Ten Zero.",
+          "found": true
+        },
+        {
+          "quote": "Iceblade of Narin will also include the highly anticipated Qorvex Basilica and Banshee Threnodia Collections, as well as QoL improvements to Operator/Drifter hair shaders and an expansion to the Riven system.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1645,
+      "output_tokens": 314,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.6,
+      "finished_at": "2026-12-14T08:23:16Z"
+    },
+    "1835871199304839": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "other",
+      "categories": [
+        "bm_shop",
+        "system_qol",
+        "other"
+      ],
+      "importance": 2,
+      "card_title": "친구 초대 프로그램 개편 및 보상 안내",
+      "quotes": [
+        {
+          "quote": "You can now create and send referral codes from any platform with a cross platform save enabled account!",
+          "found": true
+        },
+        {
+          "quote": "There are now four Reward tiers for recruiters to earn depending on how many referrals they send!",
+          "found": true
+        },
+        {
+          "quote": "Every time one of your recruits makes their first Platinum purchase, 10 percent of the value of Platinum they purchased will be automatically added to your account.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1871,
+      "output_tokens": 351,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.1,
+      "finished_at": "2026-12-14T08:23:18Z"
+    },
+    "1851729137113923": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1557,
+      "output_tokens": 73,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.7,
+      "finished_at": "2026-12-14T08:23:19Z"
+    },
+    "1847286114035848": {
+      "ok": true,
+      "status": "judged",
+      "verdict": "other",
+      "categories": [],
+      "importance": 1,
+      "card_title": null,
+      "quotes": [],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1546,
+      "output_tokens": 64,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 0.9,
+      "finished_at": "2026-12-14T08:23:20Z"
+    },
+    "1846018067929021": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "sale_marketing",
+      "categories": [
+        "content",
+        "other"
+      ],
+      "importance": 2,
+      "card_title": "시즌 10.5 신규 모드 및 업데이트 예고",
+      "quotes": [
+        {
+          "quote": "Brand new modes are heading your way for Season 10.5 of Marvel Rivals as the Path to Doomsday continues.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 1,
+      "input_tokens": 1539,
+      "output_tokens": 213,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 40.5,
+      "finished_at": "2026-12-14T08:24:00Z"
+    },
+    "1846018067929016": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content"
+      ],
+      "importance": 4,
+      "card_title": "마블 라이벌즈 영웅 밸런스 패치",
+      "quotes": [
+        {
+          "quote": "New Mechanic: Missiles launched by Micro-Missile Barrage will automatically track nearby enemies upon release; reduce single-shot damage from 20 to 10. Max locked-on count on a single target is 5. Increase projectile speed from 15m/s to 60m/s.",
+          "found": true
+        },
+        {
+          "quote": "Reduce base health from 850 to 825.",
+          "found": true
+        },
+        {
+          "quote": "New Mechanic: Provide 25/s Continuous Healing to self during Sparking Sprint.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 3073,
+      "output_tokens": 369,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.2,
+      "finished_at": "2026-12-14T08:24:02Z"
+    },
+    "1842846814442388": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "bm_shop",
+        "bugfix",
+        "other"
+      ],
+      "importance": 2,
+      "card_title": "신규 상점 번들 및 최적화 패치 노트",
+      "quotes": [
+        {
+          "quote": "- Ultron - B-Boy Prime Bundle",
+          "found": true
+        },
+        {
+          "quote": "Added support for Jubilee.",
+          "found": true
+        },
+        {
+          "quote": "Fixed a bug in the Hellfire Bay Beach map where the scarf on Psylocke's default costume would fail to remain dynamic",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 1838,
+      "output_tokens": 288,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.7,
+      "finished_at": "2026-12-14T08:24:04Z"
+    },
+    "1851095567574560": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "bm_shop",
+        "system_qol"
+      ],
+      "importance": 3,
+      "card_title": "말 갑옷 탑승자 보호율 밸런스 조정",
+      "quotes": [
+        {
+          "quote": "Wood horse armour rider protection 35% -> 20%",
+          "found": true
+        },
+        {
+          "quote": "Road sign horse armour rider protection 50% -> 35%",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 4651,
+      "output_tokens": 275,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.4,
+      "finished_at": "2026-12-14T08:24:06Z"
+    },
+    "1845383656383226": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "system_qol",
+        "bugfix",
+        "other"
+      ],
+      "importance": 4,
+      "card_title": "렌더 파이프라인 개편 및 성능 최적화 패치",
+      "quotes": [
+        {
+          "quote": "We removed 133 meshes and saved roughly 100MB of memory in total.",
+          "found": true
+        },
+        {
+          "quote": "We are now introducing some client prediction when you use a grenade/c4/satchel. This means that throwing these items will now feel way smoother (especially on higher pings)",
+          "found": true
+        },
+        {
+          "quote": "We have now migrated to the new Rust Render Pipeline, which is a custom Scriptable Render Pipeline made specifically for Rust by our graphics team.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 1,
+      "llm_errors": 0,
+      "input_tokens": 4937,
+      "output_tokens": 351,
+      "tool_calls": [
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 1.7,
+      "finished_at": "2026-12-14T08:24:07Z"
+    },
+    "1842846814444168": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "system_qol"
+      ],
+      "importance": 4,
+      "card_title": "기지 유지비 그룹 스케일링 및 탈것 장갑 개편",
+      "quotes": [
+        {
+          "quote": "Starting this month Tool Cupboards will now apply an additional upkeep tax based on the number of players that are in a base.",
+          "found": true
+        },
+        {
+          "quote": "The marketplace now has a built in power level that slowly increases when 4 or more fuses are active in the Power Plant.",
+          "found": true
+        },
+        {
+          "quote": "Attack helicopters' existing cockpit armour will now fall off in stages as it becomes damaged, exposing both the pilot and gunner.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 10563,
+      "output_tokens": 355,
+      "tool_calls": [
+        "read_item_text",
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 2.7,
+      "finished_at": "2026-12-14T08:24:10Z"
+    },
+    "1840310314342737": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "bm_shop",
+        "system_qol",
+        "bugfix"
+      ],
+      "importance": 4,
+      "card_title": "Rust 대규모 업데이트: 파워 플랜트 및 밸런스 패치",
+      "quotes": [
+        {
+          "quote": "Green recyclers (the ones outside of safezones) have received a 10% nerf to their baseline efficiency of 50%, being restored to 60% with sufficient power from the power plant and additionally receiving a duration buff from 5s to 4.5s once the power plant is at maximum power.",
+          "found": true
+        },
+        {
+          "quote": "The Wolf Headdress has always been a strong option early and mid wipe, providing good head protection and the ability to be combined with a bandana. To give other helmets a chance as a viable alternative in early bow fights, we have decided to lock its crafting behind needing a Tier 1 workbench.",
+          "found": true
+        },
+        {
+          "quote": "Loading into the main menu was pulling in a lot of assets that weren't needed yet. It now only loads whats strictly required to reach the menu, with the rest streaming in the background. On most machines this should be about twice as fast.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 10922,
+      "output_tokens": 454,
+      "tool_calls": [
+        "read_item_text",
+        "submit_analysis"
+      ],
+      "tool_errors": 0,
+      "seconds": 3.1,
+      "finished_at": "2026-12-14T08:24:13Z"
+    },
+    "1836506165568689": {
+      "ok": true,
+      "status": "verified",
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol"
+      ],
+      "importance": 1,
+      "card_title": "Rust 대규모 업데이트: 모뉴먼트 및 소프트코어 개편",
+      "quotes": [
+        {
+          "quote": "There's now a 2x multiplier on resource gather amounts. This works pretty much as you'd be used to on modded servers, giving you extra ore, wood, food and animal loot.",
+          "found": true
+        },
+        {
+          "quote": "To combat this, we've created pre-defined time windows where you are allowed to raid each other. By default, raids can only happen between the hours of 6 PM - 9 PM.",
+          "found": true
+        },
+        {
+          "quote": "This month we're rolling out new sprinting animations while holding most two handed projectile weapons/rifles.",
+          "found": true
+        }
+      ],
+      "flag_reason": null,
+      "llm_calls": 2,
+      "llm_errors": 0,
+      "input_tokens": 9283,
+      "output_tokens": 748,
+      "tool_calls": [
+        "submit_analysis",
+        "submit_analysis"
+      ],
+      "tool_errors": 1,
+      "seconds": 3.4,
+      "finished_at": "2026-12-14T08:24:17Z"
+    }
+  },
+  "description": "에이전트 · 현재 프롬프트 · 인용 검증 끔 (검증 효과 비교)",
+  "model": "gemini/gemini-3.5-flash-lite"
+}

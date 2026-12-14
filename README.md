@@ -32,6 +32,22 @@
   - 카드 문구 속 `@everyone` 같은 멘션은 동작하지 않게 막는다. 429는 `retry_after`만큼 기다린다
 - DB에 새 컬럼이 생기면 서버 시작 때 자동으로 추가한다 (`ensure_columns`, nullable 컬럼만)
 
+## 평가 (마일스톤 5)
+공지 40건(게임 8개 × 5건, 최근 180일)에 사람이 정답을 붙이고, 규칙 기준선 2개와 에이전트 설정 3개를 같은 데이터로 비교한다.
+
+```
+uv run python -m patchcard.evals build            # 데이터셋 만들기 (이미 eval/dataset.json에 있음)
+uv run python -m patchcard.evals status           # 라벨링·실험 진행 상황
+uv run python -m patchcard.evals run agent_v2     # 실험 (끊기면 다시 실행하면 이어서)
+uv run python -m patchcard.evals report           # eval/REPORT.md 만들기
+```
+
+- 결과: [`eval/REPORT.md`](eval/REPORT.md)(자동 생성) · 해석: [`eval/ANALYSIS.md`](eval/ANALYSIS.md)
+- 정답 붙이기: 웹의 **평가** 탭(`/eval`). 모델 판단은 일부러 보여 주지 않는다. 숫자키 1~4로 판단을 고를 수 있다.
+- 설정: `tags_rule`(Steam 태그) · `title_rule`(태그+제목 키워드) · `agent_v1`(개선 전 프롬프트) · `agent_v2`(현재) · `agent_v2_noverify`(인용 검증 끔).
+- 공지 본문은 게임사 저작물이라 커밋하지 않는다 (`eval/cache/`, gitignore). 없으면 실험할 때 Steam에서 다시 받는다.
+- 에이전트 실험은 설정마다 따로 둔 작업 DB(`eval/work/`)에서 돌아 개발 DB를 건드리지 않는다. Gemini 하루 한도에 닿으면 저장하고 멈춘다.
+
 ## 인증
 - `APP_PASSWORD`를 넣으면 모든 화면이 로그인 뒤에만 열린다 (`patchcard/auth.py`). 비우면 꺼지고 화면 상단에 경고가 뜬다.
 - 세션은 서명된 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 7일). 비밀번호를 바꾸면 기존 로그인은 모두 풀린다.

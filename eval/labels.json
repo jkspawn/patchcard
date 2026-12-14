@@ -1,0 +1,722 @@
+{
+  "1835871199304839": {
+    "verdict": "patch",
+    "categories": [
+      "system_qol"
+    ],
+    "importance": 2,
+    "note": "애매: 추천인 프로그램 개편 적용 (게임 외 시스템에 가까움)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "system_qol"
+      ],
+      "importance": 2
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165547582": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "애매: 패치 미리보기. 기능 나열은 있으나 수치·내역 없음",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165564136": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "메이저 결과 + 기념 아이템",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165566626": {
+    "verdict": "patch",
+    "categories": [
+      "system_qol",
+      "bugfix"
+    ],
+    "importance": 2,
+    "note": "이벤트 보상 조정·버그 수정",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "system_qol",
+        "bugfix"
+      ],
+      "importance": 2
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165568689": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "system_qol",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "월간 업데이트 (신규 몬스터, 상점, 무기 참)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165569121": {
+    "verdict": "patch",
+    "categories": [
+      "balance",
+      "bugfix"
+    ],
+    "importance": 2,
+    "note": "보스 조정·버그 수정, 장르 달라 중요도 낮음",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "bugfix"
+      ],
+      "importance": 2
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1836506165571358": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "스티커 캡슐 판매 (콜라보 굿즈)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1839041357038656": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "트레일러. 버프 언급은 있으나 구체 내역 없음",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1839676055886685": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "애매: TI 연계 업데이트(예측·판타지·후원 번들). 대회 연계 이벤트+BM으로 봄",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1839676055886687": {
+    "verdict": "patch",
+    "categories": [
+      "balance",
+      "bugfix",
+      "system_qol"
+    ],
+    "importance": 3,
+    "note": "애매: 패치 배포 공지지만 변경 내역은 외부 페이지에만 있음",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "bugfix",
+        "system_qol"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1839676055898013": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "EA Play 구독 할인",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1840310314342737": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "balance",
+      "system_qol",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "월간 업데이트 (몬스터 기능, 밸런스, DLC)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "balance",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1841579228663844": {
+    "verdict": "patch",
+    "categories": [
+      "bugfix"
+    ],
+    "importance": 1,
+    "note": "블러드하운드 익스플로잇 수정",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "bugfix"
+      ],
+      "importance": 1
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1842212951298513": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "e스포츠 결과 기사",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1842846814442388": {
+    "verdict": "patch",
+    "categories": [
+      "bm_shop",
+      "bugfix"
+    ],
+    "importance": 3,
+    "note": "상점 번들 추가 + 소규모 수정 (태그 없음)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "bm_shop",
+        "bugfix"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1842846814444168": {
+    "verdict": "patch",
+    "categories": [
+      "balance",
+      "content",
+      "system_qol",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "월간 업데이트 (버프·리메이크·DLC)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "balance",
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1842846814451732": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "애매: 게임스컴 행사 후기 (other도 가능)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1842846814456669": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "데브스트림 요약, 다음 업데이트 예고",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1844751498216926": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "system_qol"
+    ],
+    "importance": 4,
+    "note": "신규 3v3 모드, 맵 픽 방식 변경, 크로스헤어 QoL",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol"
+      ],
+      "importance": 4
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1844751498226015": {
+    "verdict": "patch",
+    "categories": [
+      "bugfix",
+      "system_qol"
+    ],
+    "importance": 1,
+    "note": "소규모 수정",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "bugfix",
+        "system_qol"
+      ],
+      "importance": 1
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1845383656383226": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "system_qol",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "월간 업데이트 (가축, DLC 등)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1846018067929016": {
+    "verdict": "patch",
+    "categories": [
+      "balance"
+    ],
+    "importance": 5,
+    "note": "히어로 슈터 밸런스 패치, 우리와 직접 관련",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "balance"
+      ],
+      "importance": 5
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1846018067929021": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "Dev Vision 영상 예고",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1846018067931592": {
+    "verdict": "patch",
+    "categories": [
+      "bugfix"
+    ],
+    "importance": 1,
+    "note": "콘솔 이동 버그 수정",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "bugfix"
+      ],
+      "importance": 1
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1846018067934613": {
+    "verdict": "patch",
+    "categories": [
+      "bugfix"
+    ],
+    "importance": 2,
+    "note": "무기 익스플로잇 수정 (안티치트 공지 형식)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "bugfix"
+      ],
+      "importance": 2
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1847286114031762": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "e스포츠 팀 기사",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1847286114035848": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "아트 비하인드 영상",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1847920302235936": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "애매: 프라임 리서전스 유료 판매 순환 (BM이지만 변경 아님으로 봄)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1847920302236292": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "공개 방송 예고",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1848664643339943": {
+    "verdict": "other",
+    "categories": [],
+    "importance": null,
+    "note": "애매: 본문이 링크 한 줄뿐. 안티치트 개발자 서신",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "other",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1849827110421973": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "애매: 맵 복귀(콘텐츠) + 메이저 상점 아이템",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1849827110447849": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "개발자 패널 영상 안내",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1850460853002005": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "애매: 본문이 링크 한 줄뿐. 제목상 상점 상품 안내",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1850460853004828": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "연말 커뮤니티 이벤트",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851095567567499": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "11번과 같은 본문 (제목만 다름)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851095567574560": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "system_qol",
+      "bm_shop",
+      "balance"
+    ],
+    "importance": 3,
+    "note": "월간 업데이트 (문신, 기술 트리, 프리미엄 서버 등)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "system_qol",
+        "bm_shop",
+        "balance"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851095567583956": {
+    "verdict": "event",
+    "categories": [],
+    "importance": null,
+    "note": "대회 연계 판타지 이벤트",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "event",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851729137111087": {
+    "verdict": "patch",
+    "categories": [
+      "content",
+      "bm_shop"
+    ],
+    "importance": 3,
+    "note": "대형 업데이트 배포 (신규 워프레임·모드·보스 + 팩)",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content",
+        "bm_shop"
+      ],
+      "importance": 3
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851729137112094": {
+    "verdict": "patch",
+    "categories": [
+      "content"
+    ],
+    "importance": 4,
+    "note": "신규 영웅 출시 + 모드 난이도 추가",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "patch",
+      "categories": [
+        "content"
+      ],
+      "importance": 4
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  },
+  "1851729137113923": {
+    "verdict": "sale_marketing",
+    "categories": [],
+    "importance": null,
+    "note": "Dev Vision 영상 예고",
+    "source": "human",
+    "labeled_at": "2026-12-14T08:19:37Z",
+    "draft": {
+      "verdict": "sale_marketing",
+      "categories": [],
+      "importance": null
+    },
+    "changed_from_draft": false,
+    "review_mode": "list_accept"
+  }
+}
