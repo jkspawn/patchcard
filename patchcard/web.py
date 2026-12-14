@@ -1,6 +1,8 @@
 """FastAPI 앱 (HTMX 화면). 마일스톤 1: 워치리스트 화면 + 수동 공지 수집 미리보기."""
 from __future__ import annotations
 
+import hmac
+
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -323,7 +325,7 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
         """GitHub Actions cron이 부르는 엔드포인트. CRON_TOKEN이 설정돼 있어야만 열린다."""
         if not settings.cron_token:
             return JSONResponse({"error": "CRON_TOKEN이 설정되지 않음"}, status_code=503)
-        if x_cron_token != settings.cron_token:
+        if not hmac.compare_digest(x_cron_token.strip().encode(), settings.cron_token.encode()):
             return JSONResponse({"error": "토큰 불일치"}, status_code=403)
         run = create_run(s, str(payload.get("goal", ""))[:500], "cron")
         start_run(run.id)

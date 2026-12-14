@@ -24,6 +24,7 @@ jobs:
         env:
           URL: ${{ secrets.PATCHCARD_URL }}
         run: |
+          URL=$(printf '%s' "$URL" | tr -d '[:space:]'); URL=${URL%/}
           for i in $(seq 1 12); do
             if curl -fsS --max-time 30 "$URL/healthz"; then echo; echo "awake"; exit 0; fi
             echo "not ready yet ($i)"; sleep 15
@@ -35,6 +36,9 @@ jobs:
           TOKEN: ${{ secrets.CRON_TOKEN }}
           GOAL: ${{ github.event.inputs.goal }}
         run: |
+          # 붙여 넣을 때 섞인 공백·줄바꿈 제거
+          URL=$(printf '%s' "$URL" | tr -d '[:space:]'); URL=${URL%/}
+          TOKEN=$(printf '%s' "$TOKEN" | tr -d '[:space:]')
           body=$(jq -n --arg goal "${GOAL:-}" '{goal: $goal}')
           code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 60 \
             -X POST "$URL/api/runs" -H "Content-Type: application/json" -H "X-Cron-Token: $TOKEN" -d "$body")

@@ -104,3 +104,19 @@ def test_normalize_db_url():
     assert normalize_url("postgres://u:p@h/db?sslmode=require") == "postgresql+psycopg://u:p@h/db?sslmode=require"
     assert normalize_url("postgresql://u@h/db").startswith("postgresql+psycopg://")
     assert normalize_url("sqlite:///x.db") == "sqlite:///x.db"
+
+
+def test_cron_token_tolerates_pasted_whitespace(tmp_path):
+    from patchcard.config import settings
+    object.__setattr__(settings, "cron_token", "tok-123")
+    c = make(tmp_path)
+    assert c.post("/api/runs", json={}, headers={"X-Cron-Token": " tok-123 "}).status_code == 202
+    assert c.post("/api/runs", json={}, headers={"X-Cron-Token": "tok-12"}).status_code == 403
+
+
+def test_secret_env_values_are_stripped(monkeypatch):
+    from patchcard.config import Settings
+    monkeypatch.setenv("CRON_TOKEN", "abc\n")
+    monkeypatch.setenv("APP_PASSWORD", "  pw \r\n")
+    s = Settings()
+    assert s.cron_token == "abc" and s.app_password == "pw"
