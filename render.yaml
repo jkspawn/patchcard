@@ -20,6 +20,8 @@ services:
         sync: false
       - key: SESSION_SECRET
         generateValue: true
+      - key: GITHUB_OIDC_REPO
+        value: jkspawn/patchcard
       - key: CRON_TOKEN
         sync: false
       - key: GEMINI_API_KEY

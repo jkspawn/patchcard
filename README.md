@@ -19,7 +19,7 @@
 - 실행 파이프라인 (`patchcard/agent/pipeline.py`): planned → collecting → analyzing → awaiting_review
   - 게임 단위·공지 단위 체크포인트. LLM 상한이나 장애면 `partial`, 화면의 "이어서 실행"으로 남은 것부터 다시 한다
 - 화면: 실행 목록, 실행 상세(계획, 분석 결과, LLM·도구 타임라인, 2초마다 자동 갱신)
-- `POST /api/runs`: cron용. `X-Cron-Token` 헤더가 `CRON_TOKEN`과 같아야 한다
+- `POST /api/runs`: 정기 실행용. GitHub Actions OIDC 토큰으로 인증한다(서버가 GitHub 서명·저장소·main 브랜치·`weekly-run.yml`을 검증, 공유 비밀 값 없음). 예비로 `X-Cron-Token`==`CRON_TOKEN`도 받는다
 
 ## 마일스톤 3 (완료): 카드·검토·발송
 - 카드 렌더링 (`patchcard/cards/`): HTML 템플릿 → Playwright(헤드리스 Chromium) → 1080×1350 PNG, DB에 저장
@@ -55,7 +55,7 @@ Render(무료 Docker 웹 서비스 + 무료 Postgres) + GitHub Actions(매주 �
 - `APP_PASSWORD`를 넣으면 모든 화면이 로그인 뒤에만 열린다 (`patchcard/auth.py`). 비우면 꺼지고 화면 상단에 경고가 뜬다.
 - 세션은 서명된 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 7일). 비밀번호를 바꾸면 기존 로그인은 모두 풀린다.
 - 로그인 실패가 IP당 10분에 5번을 넘으면 10분 동안 막는다. 로그인 뒤 이동 주소는 이 사이트 안으로만 허용한다.
-- 예외: `/login`, `/healthz`, `/api/runs`(`CRON_TOKEN`으로 따로 보호).
+- 예외: `/login`, `/healthz`, `/api/runs`(GitHub OIDC 토큰으로 따로 보호).
 
 ## 실행
 ```powershell

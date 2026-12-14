@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from .config import settings
 from .db import Base, ensure_columns, make_engine
+from .oidc import GitHubOIDCVerifier, OIDCError
 from .auth import COOKIE, Auth, AuthMiddleware, client_ip, set_session_cookie
 from .agent.pipeline import Deps, create_run, execute_run, run_items
 from .cards.labels import CATEGORY_LABELS, VERDICT_LABELS, steam_news_url
@@ -65,7 +66,8 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
                run_executor: Callable[[Callable[[], None]], None] = _thread_executor,
                renderer: CardRenderer | None = None,
                webhooks: dict[str, str] | None = None,
-               auth_password: str | None = None) -> FastAPI:
+               auth_password: str | None = None,
+               oidc_verifier: GitHubOIDCVerifier | None = None) -> FastAPI:
     engine = make_engine(database_url or settings.database_url)
     Base.metadata.create_all(engine)
     ensure_columns(engine)
@@ -111,6 +113,7 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
     if settings.require_auth and not auth.enabled:
         raise RuntimeError("REQUIRE_AUTH=1인데 APP_PASSWORD가 비어 있습니다. 배포 환경에서는 비밀번호가 필수입니다.")
     app.add_middleware(AuthMiddleware, auth=auth)
+    oidc = oidc_verifier or GitHubOIDCVerifier(settings.github_oidc_repo)
     app.state.session_factory = SessionLocal
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     templates.env.filters["kst"] = _kst
@@ -321,12 +324,26 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
     @app.post("/api/runs")
     def api_create_run(payload: dict = Body(default={}),
                        x_cron_token: str = Header(default=""),
+                       authorization: str = Header(default=""),
                        s: Session = Depends(get_session)) -> JSONResponse:
-        """GitHub Actions cron이 부르는 엔드포인트. CRON_TOKEN이 설정돼 있어야만 열린다."""
-        if not settings.cron_token:
-            return JSONResponse({"error": "CRON_TOKEN이 설정되지 않음"}, status_code=503)
-        if not hmac.compare_digest(x_cron_token.strip().encode(), settings.cron_token.encode()):
-            return JSONResponse({"error": "토큰 불일치"}, status_code=403)
+        """GitHub Actions 정기 실행이 부르는 엔드포인트.
+
+        인증 두 가지 중 하나: (1) GitHub OIDC 토큰 (Authorization: Bearer, 비밀 값 불필요, 기본)
+        (2) X-Cron-Token == CRON_TOKEN (예비). 둘 다 설정이 없으면 닫혀 있다.
+        """
+        if not settings.github_oidc_repo and not settings.cron_token:
+            return JSONResponse({"error": "정기 실행 인증이 설정되지 않음"}, status_code=503)
+        ok = False
+        if authorization.lower().startswith("bearer ") and settings.github_oidc_repo:
+            try:
+                oidc.verify(authorization[7:].strip())
+                ok = True
+            except OIDCError as e:
+                return JSONResponse({"error": str(e)}, status_code=403)
+        elif settings.cron_token and x_cron_token:
+            ok = hmac.compare_digest(x_cron_token.strip().encode(), settings.cron_token.encode())
+        if not ok:
+            return JSONResponse({"error": "인증 실패"}, status_code=403)
         run = create_run(s, str(payload.get("goal", ""))[:500], "cron")
         start_run(run.id)
         return JSONResponse({"run_id": run.id}, status_code=202)

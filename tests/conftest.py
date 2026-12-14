@@ -4,7 +4,7 @@ import pytest
 from patchcard.config import settings
 
 SAFE = {"gemini_api_key": "", "groq_api_key": "", "groq_model": "", "discord_webhook_url": "",
-        "discord_test_webhook_url": "", "app_password": "", "session_secret": "", "cron_token": "", "require_auth": False,
+        "discord_test_webhook_url": "", "app_password": "", "session_secret": "", "cron_token": "", "require_auth": False, "github_oidc_repo": "",
         "llm_max_calls": 60}
 
 

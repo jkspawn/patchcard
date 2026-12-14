@@ -23,7 +23,8 @@ uv run python -c "import secrets; print(secrets.token_urlsafe(24))"
 1. render.com 가입 → **New → Blueprint** → 1단계의 저장소 선택. `render.yaml`을 읽어 `patchcard` 서비스를 만든다.
 2. 값 입력 화면에서 채운다:
    - `APP_PASSWORD`: 0단계 값 (화면 로그인 비밀번호)
-   - `CRON_TOKEN`: 0단계의 다른 값
+   - `CRON_TOKEN`: (선택, 예비용) 0단계의 다른 값. 정기 실행은 GitHub OIDC로 인증하므로 없어도 된다
+   - `GITHUB_OIDC_REPO`: blueprint가 `jkspawn/patchcard`로 넣는다 (비밀 값 아님)
    - `GEMINI_API_KEY`: 로컬 `.env`와 같은 키
    - `DISCORD_TEST_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL`: 필요한 것만
    - `DATABASE_URL`은 같이 만들어지는 `patchcard-db`에 자동 연결, `SESSION_SECRET`은 자동 생성, `REQUIRE_AUTH=1`은 이미 들어 있다.
@@ -34,7 +35,7 @@ uv run python -c "import secrets; print(secrets.token_urlsafe(24))"
 ## 4. 매주 정기 실행 연결
 1. GitHub 저장소 → Settings → Secrets and variables → Actions → New repository secret:
    - `PATCHCARD_URL` = `https://<서비스이름>.onrender.com` (끝에 / 없이)
-   - `CRON_TOKEN` = 3단계와 같은 값
+   - (CRON_TOKEN은 필요 없음: 워크플로가 GitHub OIDC 토큰을 받아 보내고, 서버가 GitHub 서명을 검증한다)
 2. Actions 탭 → `weekly-run` → **Run workflow**로 한 번 수동 실행해 본다.
    서비스를 깨운 뒤 `/api/runs`를 부르고, 응답 202 + `run_id`가 나오면 성공.
 3. 이후 매주 월요일 00:00 UTC(= 09:00 KST)에 자동 실행된다. GitHub 예약 실행은 몇 분~수십 분 늦을 수 있다.

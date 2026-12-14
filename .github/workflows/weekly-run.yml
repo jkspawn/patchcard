@@ -1,6 +1,7 @@
 # 매주 월요일 09:00 KST(= 월요일 00:00 UTC)에 배포된 PatchCard에 정기 실행을 요청한다.
 # 실행은 '검토 대기'에서 멈춘다. 디스코드 발송은 사람이 검토 화면에서 승인해야만 일어난다.
-# 필요한 저장소 Secrets: PATCHCARD_URL (예: https://patchcard.onrender.com), CRON_TOKEN
+# 인증: GitHub OIDC 토큰 (서버가 GitHub 서명·저장소·브랜치·워크플로를 검증). 공유 비밀 값이 필요 없다.
+# 필요한 저장소 Secret: PATCHCARD_URL (예: https://patchcard.onrender.com)
 name: weekly-run
 
 on:
@@ -13,7 +14,8 @@ on:
         required: false
         default: ""
 
-permissions: {}
+permissions:
+  id-token: write   # OIDC 토큰 발급용 (저장소 쓰기 권한은 주지 않는다)
 
 jobs:
   trigger:
@@ -33,14 +35,14 @@ jobs:
       - name: Start a run
         env:
           URL: ${{ secrets.PATCHCARD_URL }}
-          TOKEN: ${{ secrets.CRON_TOKEN }}
           GOAL: ${{ github.event.inputs.goal }}
         run: |
-          # 붙여 넣을 때 섞인 공백·줄바꿈 제거
           URL=$(printf '%s' "$URL" | tr -d '[:space:]'); URL=${URL%/}
-          TOKEN=$(printf '%s' "$TOKEN" | tr -d '[:space:]')
+          # GitHub에 이 워크플로의 신원 증명(OIDC 토큰)을 받는다. 대상(audience)은 patchcard
+          ID_TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=patchcard" | jq -r .value)
           body=$(jq -n --arg goal "${GOAL:-}" '{goal: $goal}')
           code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 60 \
-            -X POST "$URL/api/runs" -H "Content-Type: application/json" -H "X-Cron-Token: $TOKEN" -d "$body")
+            -X POST "$URL/api/runs" -H "Content-Type: application/json" -H "Authorization: Bearer $ID_TOKEN" -d "$body")
           cat resp.json; echo
           test "$code" = "202"

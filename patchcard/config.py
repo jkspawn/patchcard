@@ -32,6 +32,8 @@ class Settings:
     session_secret: str = field(default_factory=lambda: _secret("SESSION_SECRET"))
     # 배포 환경에서 1로 둔다: APP_PASSWORD가 없으면 서버가 아예 뜨지 않게 해서 인증 없이 공개되는 사고를 막는다
     require_auth: bool = field(default_factory=lambda: os.getenv("REQUIRE_AUTH", "") in ("1", "true", "yes"))
+    # 정기 실행을 허용할 GitHub 저장소 (OIDC). 비밀 값이 아니다. 예: jkspawn/patchcard
+    github_oidc_repo: str = field(default_factory=lambda: os.getenv("GITHUB_OIDC_REPO", "").strip())
     cron_token: str = field(default_factory=lambda: _secret("CRON_TOKEN"))
 
 
