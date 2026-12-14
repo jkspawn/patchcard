@@ -1,4 +1,5 @@
-# Render 블루프린트: 무료 웹 서비스 1개 (Docker). DB는 Neon 무료 Postgres를 DATABASE_URL로 연결한다.
+# Render 블루프린트: 무료 웹 서비스 1개 (Docker) + 무료 Postgres 1개.
+# Render 무료 Postgres는 만든 지 30일 뒤 만료된다. 오래 쓰려면 Neon 등으로 옮기고 DATABASE_URL만 바꾸면 된다.
 # sync: false인 값은 Render 대시보드에서 직접 넣는다 (저장소에 비밀 값을 두지 않는다).
 services:
   - type: web
@@ -12,7 +13,9 @@ services:
       - key: REQUIRE_AUTH
         value: "1"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: patchcard-db
+          property: connectionString
       - key: APP_PASSWORD
         sync: false
       - key: SESSION_SECRET
@@ -29,3 +32,10 @@ services:
         sync: false
       - key: LLM_MAX_CALLS
         value: "60"
+
+databases:
+  - name: patchcard-db
+    plan: free
+    region: singapore
+    databaseName: patchcard
+    user: patchcard

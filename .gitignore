@@ -8,3 +8,5 @@ output/
 eval/cache/
 eval/work/
 eval_*.log
+.env.*
+!.env.example

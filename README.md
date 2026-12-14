@@ -49,7 +49,7 @@ uv run python -m patchcard.evals report           # eval/REPORT.md 만들기
 - 에이전트 실험은 설정마다 따로 둔 작업 DB(`eval/work/`)에서 돌아 개발 DB를 건드리지 않는다. Gemini 하루 한도에 닿으면 저장하고 멈춘다.
 
 ## 배포
-Render(무료 Docker 웹 서비스) + Neon(무료 Postgres) + GitHub Actions(매주 월 09:00 KST 실행). 순서는 [`DEPLOY.md`](DEPLOY.md).
+Render(무료 Docker 웹 서비스 + 무료 Postgres) + GitHub Actions(매주 월 09:00 KST 실행). 순서는 [`DEPLOY.md`](DEPLOY.md).
 
 ## 인증
 - `APP_PASSWORD`를 넣으면 모든 화면이 로그인 뒤에만 열린다 (`patchcard/auth.py`). 비우면 꺼지고 화면 상단에 경고가 뜬다.
