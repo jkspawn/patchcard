@@ -6,7 +6,7 @@
   <tr>
     <td class="muted">{{ c.created_at | kst }}</td>
     <td><code>{{ c.tool }}</code></td>
-    <td class="muted"><code>{{ c.input | tojson }}</code></td>
+    <td class="muted"><code>{{ c.input | json_ko }}</code></td>
     <td>
       {% if c.ok %}<span class="ok">성공</span>
       {% else %}<span class="fail">실패 · {{ c.error_kind }}</span><br><span class="muted">{{ c.error }}</span>{% endif %}

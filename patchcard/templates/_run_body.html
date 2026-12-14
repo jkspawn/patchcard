@@ -80,7 +80,7 @@
       {% else %}
       <td><span class="badge">도구</span></td>
       <td><code>{{ c.tool }}</code>{% if c.item_gid %} · 공지 {{ c.item_gid[-6:] }}{% endif %}
-        <span class="muted"><code>{{ c.input | tojson | truncate(160) }}</code></span>
+        <span class="muted"><code>{{ c.input | json_ko | truncate(160) }}</code></span>
         {% if not c.ok %}<br><span class="fail">{{ c.error }}</span>{% endif %}</td>
       <td>{% if c.ok %}<span class="ok">성공</span>{% else %}<span class="fail">{{ c.error_kind }}</span>{% endif %}{% if c.attempts > 1 %}<br><span class="muted">{{ c.attempts }}회</span>{% endif %}</td>
       <td class="muted">{{ c.duration_ms }}</td>

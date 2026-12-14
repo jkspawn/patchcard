@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hmac
+import json
 
 import threading
 import time
@@ -117,6 +118,7 @@ def create_app(*, database_url: str | None = None, http_client: httpx.Client | N
     app.state.session_factory = SessionLocal
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     templates.env.filters["kst"] = _kst
+    templates.env.filters["json_ko"] = lambda v: json.dumps(v, ensure_ascii=False)  # 한글을 \uXXXX 대신 그대로 (HTML 이스케이프는 유지)
     templates.env.globals["auth_enabled"] = auth.enabled
     templates.env.globals.update(verdict_labels=VERDICT_LABELS, category_labels=CATEGORY_LABELS,
                                  steam_news_url=steam_news_url)
